@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レベル1: 初級編 - HTML/CSS レイアウト問題集</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/level.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../index.html">トップ</a>
+            <span>&gt;</span>
+            <span>レベル1: 初級編</span>
+        </nav>
+        <h1>レベル1: 初級編</h1>
+        <p class="subtitle">HTML/CSSの基本的な概念でつまずきやすいポイント</p>
+    </header>
+
+    <main>
+        <div class="category-tabs">
+            <button class="category-tab active" data-category="flex">Flexbox</button>
+            <button class="category-tab" data-category="grid">Grid</button>
+            <button class="category-tab" data-category="position">Position</button>
+            <button class="category-tab" data-category="display">Display</button>
+            <button class="category-tab" data-category="margin">Margin</button>
+            <button class="category-tab" data-category="padding">Padding</button>
+            <button class="category-tab" data-category="width-height">Width/Height</button>
+            <button class="category-tab" data-category="text-font">Text/Font</button>
+            <button class="category-tab" data-category="z-index">Z-index</button>
+            <button class="category-tab" data-category="background">Background</button>
+        </div>
+
+        <div class="category-content">
+            <div id="flex" class="category-panel active">
+                <h2>Flexbox 問題集</h2>
+                <div class="problem-list">
+                    <a href="flex/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">align-itemsが効かない</span>
+                    </a>
+                    <a href="flex/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">justify-contentで中央寄せできない</span>
+                    </a>
+                    <a href="flex/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">flex-growが期待通りに動かない</span>
+                    </a>
+                    <a href="flex/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">flex-wrapで折り返されない</span>
+                    </a>
+                    <a href="flex/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">flex-directionの影響</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="grid" class="category-panel">
+                <h2>Grid 問題集</h2>
+                <div class="problem-list">
+                    <a href="grid/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">グリッドアイテムが表示されない</span>
+                    </a>
+                    <a href="grid/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">grid-templateが効かない</span>
+                    </a>
+                    <a href="grid/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">グリッドの隙間が開かない</span>
+                    </a>
+                    <a href="grid/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">アイテムが重なってしまう</span>
+                    </a>
+                    <a href="grid/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">グリッドエリアが機能しない</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="position" class="category-panel">
+                <h2>Position 問題集</h2>
+                <div class="problem-list">
+                    <a href="position/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">absoluteが効かない</span>
+                    </a>
+                    <a href="position/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">fixedが画面に固定されない</span>
+                    </a>
+                    <a href="position/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">relativeの意味がわからない</span>
+                    </a>
+                    <a href="position/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">top/leftが効かない</span>
+                    </a>
+                    <a href="position/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">stickyがうまく動かない</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="display" class="category-panel">
+                <h2>Display 問題集</h2>
+                <div class="problem-list">
+                    <a href="display/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">inline要素に幅が設定できない</span>
+                    </a>
+                    <a href="display/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">block要素が横並びにならない</span>
+                    </a>
+                    <a href="display/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">inline-blockの隙間</span>
+                    </a>
+                    <a href="display/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">display: noneとvisibility</span>
+                    </a>
+                    <a href="display/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">tableレイアウトの問題</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="margin" class="category-panel">
+                <h2>Margin 問題集</h2>
+                <div class="problem-list">
+                    <a href="margin/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">マージンの相殺</span>
+                    </a>
+                    <a href="margin/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">margin: autoが効かない</span>
+                    </a>
+                    <a href="margin/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">親要素からはみ出す</span>
+                    </a>
+                    <a href="margin/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">負のマージンの挙動</span>
+                    </a>
+                    <a href="margin/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">インライン要素のマージン</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="padding" class="category-panel">
+                <h2>Padding 問題集</h2>
+                <div class="problem-list">
+                    <a href="padding/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">box-sizingの影響</span>
+                    </a>
+                    <a href="padding/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">パディングで要素がはみ出す</span>
+                    </a>
+                    <a href="padding/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">%指定の基準</span>
+                    </a>
+                    <a href="padding/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">インライン要素のパディング</span>
+                    </a>
+                    <a href="padding/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">背景色とパディング</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="width-height" class="category-panel">
+                <h2>Width/Height 問題集</h2>
+                <div class="problem-list">
+                    <a href="width-height/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">height: 100%が効かない</span>
+                    </a>
+                    <a href="width-height/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">vwとvhの使い方</span>
+                    </a>
+                    <a href="width-height/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">min-widthとmax-width</span>
+                    </a>
+                    <a href="width-height/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">画像のアスペクト比</span>
+                    </a>
+                    <a href="width-height/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">calc()の使い方</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="text-font" class="category-panel">
+                <h2>Text/Font 問題集</h2>
+                <div class="problem-list">
+                    <a href="text-font/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">text-alignが効かない</span>
+                    </a>
+                    <a href="text-font/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">line-heightの単位</span>
+                    </a>
+                    <a href="text-font/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">文字の折り返し制御</span>
+                    </a>
+                    <a href="text-font/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">emとremの違い</span>
+                    </a>
+                    <a href="text-font/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">vertical-alignの謎</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="z-index" class="category-panel">
+                <h2>Z-index 問題集</h2>
+                <div class="problem-list">
+                    <a href="z-index/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">z-indexが効かない</span>
+                    </a>
+                    <a href="z-index/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">スタッキングコンテキスト</span>
+                    </a>
+                    <a href="z-index/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">親子関係のz-index</span>
+                    </a>
+                    <a href="z-index/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">transformとz-index</span>
+                    </a>
+                    <a href="z-index/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">負のz-index</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="background" class="category-panel">
+                <h2>Background 問題集</h2>
+                <div class="problem-list">
+                    <a href="background/problem1.html" class="problem-link">
+                        <span class="problem-number">問題1</span>
+                        <span class="problem-title">背景画像が表示されない</span>
+                    </a>
+                    <a href="background/problem2.html" class="problem-link">
+                        <span class="problem-number">問題2</span>
+                        <span class="problem-title">background-sizeの違い</span>
+                    </a>
+                    <a href="background/problem3.html" class="problem-link">
+                        <span class="problem-number">問題3</span>
+                        <span class="problem-title">background-positionの基準</span>
+                    </a>
+                    <a href="background/problem4.html" class="problem-link">
+                        <span class="problem-number">問題4</span>
+                        <span class="problem-title">背景のスクロール</span>
+                    </a>
+                    <a href="background/problem5.html" class="problem-link">
+                        <span class="problem-number">問題5</span>
+                        <span class="problem-title">グラデーションの作り方</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script src="../js/level.js"></script>
+</body>
+</html>

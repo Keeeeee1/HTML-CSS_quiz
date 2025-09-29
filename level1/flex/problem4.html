@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題4: flex-wrapで折り返されない - Flexbox</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+    <style>
+        /* インラインコードエディタのスタイル */
+        .interactive-editor-section {
+            margin: 2rem 0;
+        }
+
+        .code-playground {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ★上部のエディタエリア */
+        .editor-container {
+            border-bottom: 2px solid #2196F3;  /* ★青いボーダー */
+            background: #1e1e1e;  /* ★ダーク背景 */
+        }
+
+        /* ★タブボタンのスタイル */
+        .editor-tabs {
+            display: flex;
+            background: #2d2d30;  /* ★ダークグレー */
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #969696;  /* ★グレーの文字 */
+            transition: all 0.3s;
+            position: relative;
+            border-right: 1px solid #3e3e42;
+        }
+
+        .tab-btn:last-child {
+            border-right: none;
+        }
+
+        .tab-btn:hover {
+            background: #1e1e1e;  /* ★ホバー時は少し暗く */
+            color: #cccccc;
+        }
+
+        .tab-btn.active {
+            background: #1e1e1e;  /* ★エディタと同じ背景色 */
+            color: #fff;  /* ★白文字 */
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #2196F3;
+        }
+
+        /* ★エディタパネル */
+        .editor-panel {
+            height: 250px;
+            position: relative;
+            background: #1e1e1e;  /* ★ダーク背景 */
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 100%;
+            padding: 1rem;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border: none;
+            resize: none;
+            background: #1e1e1e;  /* ★ダークグレーの背景 */
+            color: #d4d4d4;       /* ★明るいグレーの文字 */
+            tab-size: 2;
+            caret-color: #fff;    /* ★カーソルを白に */
+        }
+
+        .code-editor:focus {
+            outline: none;
+            background: #1a1a1a;  /* ★フォーカス時は少し暗く */
+        }
+
+        /* ★プレースホルダーの色も調整 */
+        .code-editor::placeholder {
+            color: #666;
+        }
+
+        /* ★選択テキストの背景色 */
+        .code-editor::selection {
+            background: #264f78;
+            color: #fff;
+        }
+
+        /* ★各エディタのdisplay管理 */
+        .editor-content {
+            display: none;
+        }
+
+        .editor-content.active {
+            display: block;
+        }
+
+        /* ★下部の結果プレビュー（常時表示） */
+        .preview-container {
+            height: 350px;
+            position: relative;
+            background: #f5f5f5;
+            border-top: 1px solid #3e3e42;  /* ★ダークグレーのボーダー */
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* ★リアルタイム更新インジケータ */
+        .update-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .update-status.show {
+            opacity: 1;
+        }
+
+        .update-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ★プレビューラベル */
+        .preview-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #2196F3;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#flex">Flexbox</a>
+            <span>&gt;</span>
+            <span>問題4</span>
+        </nav>
+        <h1>問題4: flex-wrapで折り返されない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>flex-wrap: wrap</code>を指定したのに、要素が折り返されずに横並びのままになってしまいます。何が原因でしょうか？</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;div class="card"&gt;カード1&lt;/div&gt;
+  &lt;div class="card"&gt;カード2&lt;/div&gt;
+  &lt;div class="card"&gt;カード3&lt;/div&gt;
+  &lt;div class="card"&gt;カード4&lt;/div&gt;
+  &lt;div class="card"&gt;カード5&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #f0f0f0;
+  padding: 10px;
+  width: 500px;
+}
+
+.card {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  margin: 5px;
+  flex: 1;  /* この指定に注目 */
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="display: flex; flex-wrap: wrap; background-color: #f0f0f0; padding: 10px; width: 500px;">
+                    <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1;">カード1</div>
+                    <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1;">カード2</div>
+                    <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1;">カード3</div>
+                    <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1;">カード4</div>
+                    <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1;">カード5</div>
+                </div>
+                <p class="demo-note">※ 全て1行に収まってしまい、折り返されません</p>
+            </div>
+        </section>
+
+        <!-- ★改良版インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>min-width: 150px;</code> を追加して、違いを確認してみましょう。</p>
+
+            <div class="code-playground">
+                <!-- ★上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="container">
+  <div class="card">カード1</div>
+  <div class="card">カード2</div>
+  <div class="card">カード3</div>
+  <div class="card">カード4</div>
+  <div class="card">カード5</div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #f0f0f0;
+  padding: 10px;
+  width: 500px;
+}
+
+.card {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  margin: 5px;
+  flex: 1;
+  /* min-width: 150px; */  /* ← このコメントを外してみよう */
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p>フレックスアイテムが折り返されるためには、<strong>最小幅</strong>を超える必要があります。</p>
+                    <p><code>flex: 1</code>のショートハンドは、<code>flex-shrink: 1</code>も含むため、要素が縮小可能になります。</p>
+                    <p>各要素に最小幅を設定するか、flexプロパティの設定を見直す必要があります。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p><code>flex: 1</code>は<code>flex-grow: 1, flex-shrink: 1, flex-basis: 0</code>の省略記法です。<code>flex-shrink: 1</code>により要素が無制限に縮小可能になり、<code>flex-basis: 0</code>により基本幅が0になるため、全ての要素が1行に収まってしまいます。</p>
+
+                    <div class="technical-explanation">
+                        <h4>折り返しが発生する条件</h4>
+                        <ul>
+                            <li><strong>flex-wrap: wrap</strong>が設定されている</li>
+                            <li>フレックスアイテムの<strong>最小幅の合計</strong>がコンテナ幅を超える</li>
+                            <li>flex-shrinkが0または最小幅が確保されている</li>
+                        </ul>
+                        <p><code>flex: 1</code>では要素が無制限に縮小するため、折り返し条件を満たしません。</p>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: 最小幅を設定</h4>
+                        <div class="code-container">
+                            <pre><code>.container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #f0f0f0;
+  padding: 10px;
+  width: 500px;
+}
+
+.card {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  margin: 5px;
+  flex: 1;
+  <span class="highlight">min-width: 150px;  /* 最小幅を設定 */</span>
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="display: flex; flex-wrap: wrap; background-color: #f0f0f0; padding: 10px; width: 500px;">
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1; min-width: 150px;">カード1</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1; min-width: 150px;">カード2</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1; min-width: 150px;">カード3</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1; min-width: 150px;">カード4</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 1; min-width: 150px;">カード5</div>
+                            </div>
+                            <p class="demo-note">※ 適切に折り返されるようになりました</p>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: flex-basisで基本幅を設定</h4>
+                        <div class="code-container">
+                            <pre><code>.card {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  margin: 5px;
+  <span class="highlight">flex: 0 1 30%;  /* grow: 0, shrink: 1, basis: 30% */</span>
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>flex-basisでの結果</h5>
+                            <div style="display: flex; flex-wrap: wrap; background-color: #f0f0f0; padding: 10px; width: 500px;">
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 0 1 30%;">カード1</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 0 1 30%;">カード2</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 0 1 30%;">カード3</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 0 1 30%;">カード4</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; margin: 5px; flex: 0 1 30%;">カード5</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法3: 固定幅を設定</h4>
+                        <div class="code-container">
+                            <pre><code>.card {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  margin: 5px;
+  <span class="highlight">width: 150px;  /* 固定幅 */</span>
+  <span class="highlight">flex: none;    /* flex-grow: 0, flex-shrink: 0 */</span>
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>レスポンシブなカードレイアウト例</h3>
+                    <div class="code-container">
+                        <pre><code>/* レスポンシブ対応のベストプラクティス */
+.card {
+  flex: 1 1 calc(33.333% - 10px);  /* 3列レイアウト */
+  min-width: 150px;                 /* 最小幅を確保 */
+  max-width: 300px;                 /* 最大幅を制限 */
+}
+
+/* メディアクエリでの調整 */
+@media (max-width: 768px) {
+  .card {
+    flex: 1 1 calc(50% - 10px);   /* 2列レイアウト */
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    flex: 1 1 100%;                /* 1列レイアウト */
+  }
+}</code></pre>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li><code>flex-wrap: wrap</code>だけでは折り返しは保証されない</li>
+                            <li>要素の最小幅がコンテナ幅を超える必要がある</li>
+                            <li><code>min-width</code>または適切な<code>flex-basis</code>の設定が重要</li>
+                            <li><code>flex: 1</code>は全要素を1行に収めようとする</li>
+                            <li>カードレイアウトには<code>flex-basis</code>と<code>min-width</code>の組み合わせが効果的</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem3.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem5.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // ★グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // ★初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // ★タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // ★プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // ★リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // ★イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>

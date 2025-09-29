@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題1: align-itemsが効かない - Flexbox</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#flex">Flexbox</a>
+            <span>&gt;</span>
+            <span>問題1</span>
+        </nav>
+        <h1>問題1: align-itemsが効かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p>以下のコードで、子要素を縦方向の中央に配置したいのですが、<code>align-items: center</code>を指定しても中央に配置されません。なぜでしょうか？</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;div class="item"&gt;アイテム1&lt;/div&gt;
+  &lt;div class="item"&gt;アイテム2&lt;/div&gt;
+  &lt;div class="item"&gt;アイテム3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.container {
+  display: flex;
+  align-items: center;
+  background-color: #f0f0f0;
+}
+
+.item {
+  padding: 10px;
+  margin: 5px;
+  background-color: #4CAF50;
+  color: white;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="display: flex; align-items: center; background-color: #f0f0f0; min-height: 60px;">
+                    <div style="padding: 10px; margin: 5px; background-color: #4CAF50; color: white;">アイテム1</div>
+                    <div style="padding: 10px; margin: 5px; background-color: #4CAF50; color: white;">アイテム2</div>
+                    <div style="padding: 10px; margin: 5px; background-color: #4CAF50; color: white;">アイテム3</div>
+                </div>
+                <p class="demo-note">※ コンテナに高さがないため、中央配置が効いていないように見えます（コンテンツの高さ = コンテナの高さ）</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false"><div class="container">
+  <div class="item">アイテム1</div>
+  <div class="item">アイテム2</div>
+  <div class="item">アイテム3</div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">.container {
+  display: flex;
+  align-items: center;
+  background-color: #f0f0f0;
+  /* height: 200px; を追加してみよう！ */
+}
+
+.item {
+  padding: 10px;
+  margin: 5px;
+  background-color: #4CAF50;
+  color: white;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>align-items</code>は、フレックスコンテナの<strong>交差軸</strong>（cross axis）に沿って配置を制御します。</p>
+                    <p>縦方向の中央配置が効いていないように見える原因は、<strong>コンテナの高さ</strong>にあります。</p>
+                    <p>コンテナに明示的な高さが指定されていない場合、コンテンツの高さに合わせて自動調整されるため、見た目上は中央配置されていないように見えます。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p><strong>align-items</strong>プロパティは正しく動作していますが、フレックスコンテナに高さが指定されていないため、コンテナの高さがコンテンツの高さと同じになっています。</p>
+
+                    <div class="technical-explanation">
+                        <h4>技術的な説明</h4>
+                        <ul>
+                            <li><strong>フレックスコンテナ</strong>：<code>display: flex</code>が指定された要素</li>
+                            <li><strong>主軸（main axis）</strong>：デフォルトでは水平方向（左から右）</li>
+                            <li><strong>交差軸（cross axis）</strong>：主軸に垂直な軸（デフォルトでは垂直方向）</li>
+                            <li><strong>align-items</strong>：交差軸に沿ったアイテムの配置を制御</li>
+                        </ul>
+                        <p>コンテナの高さが自動（auto）の場合、コンテンツの高さに合わせて収縮するため、縦方向の余白がなくなり、中央配置の効果が視認できません。</p>
+                    </div>
+
+                    <h3>修正コード</h3>
+                    <div class="code-container">
+                        <h4>CSS（修正版）</h4>
+                        <pre><code>.container {
+  display: flex;
+  align-items: center;
+  background-color: #f0f0f0;
+  <span class="highlight">height: 200px;  /* 高さを明示的に指定 */</span>
+}
+
+.item {
+  padding: 10px;
+  margin: 5px;
+  background-color: #4CAF50;
+  color: white;
+}</code></pre>
+                    </div>
+
+                    <div class="demo">
+                        <h4>修正後の実行結果</h4>
+                        <div style="display: flex; align-items: center; background-color: #f0f0f0; height: 200px;">
+                            <div style="padding: 10px; margin: 5px; background-color: #4CAF50; color: white;">アイテム1</div>
+                            <div style="padding: 10px; margin: 5px; background-color: #4CAF50; color: white;">アイテム2</div>
+                            <div style="padding: 10px; margin: 5px; background-color: #4CAF50; color: white;">アイテム3</div>
+                        </div>
+                        <p class="demo-note">※ 高さを指定することで、縦方向の中央配置が確認できます</p>
+                    </div>
+
+                    <h3>その他の解決方法</h3>
+                    <ol>
+                        <li>
+                            <strong>min-heightを使用</strong>
+                            <pre><code>.container {
+  min-height: 200px;  /* 最小高さを指定 */
+}</code></pre>
+                        </li>
+                        <li>
+                            <strong>ビューポート単位を使用</strong>
+                            <pre><code>.container {
+  height: 100vh;  /* ビューポートの高さいっぱい */
+}</code></pre>
+                        </li>
+                        <li>
+                            <strong>親要素から高さを継承</strong>
+                            <pre><code>.parent {
+  height: 400px;
+}
+.container {
+  height: 100%;  /* 親要素の高さを継承 */
+}</code></pre>
+                        </li>
+                    </ol>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <p>Flexboxの<code>align-items</code>が効かないと感じたら、まずコンテナの高さを確認しましょう。高さが自動調整されている場合、配置効果が見えないことがよくあります。</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="../index.html#flex" class="nav-link prev">問題一覧へ</a>
+            <a href="problem2.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+// インタラクティブエディタのJavaScript
+
+// グローバル変数
+let updateTimeout;
+let currentTab = 'html';
+
+// 初期化：ページ読み込み時にプレビューを表示
+window.addEventListener('DOMContentLoaded', function() {
+    updatePreview();
+    setupEventListeners();
+});
+
+// タブ切り替え関数
+function switchTab(tabName) {
+    currentTab = tabName;
+
+    // タブボタンのアクティブ状態を更新
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    // エディタパネルの表示切り替え
+    document.querySelectorAll('.editor-content').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    const targetPanel = document.getElementById(`${tabName}-panel`);
+    if (targetPanel) {
+        targetPanel.classList.add('active');
+    }
+
+    // タブ切り替え時もプレビューを更新
+    updatePreview();
+}
+
+// プレビュー更新関数（srcdoc使用）
+function updatePreview() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+    const preview = document.getElementById('preview-frame');
+    const status = document.getElementById('update-status');
+
+    // エディタが存在しない場合は終了
+    if (!htmlEditor || !cssEditor || !preview) return;
+
+    const htmlCode = htmlEditor.value;
+    const cssCode = cssEditor.value;
+
+    // 更新インジケータを表示
+    if (status) {
+        status.classList.add('show');
+    }
+
+    // HTMLとCSSを合成
+    const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+    // srcdoc属性で即座に更新
+    preview.srcdoc = fullHTML;
+
+    // 更新インジケータを500ms後に非表示
+    if (status) {
+        setTimeout(() => {
+            status.classList.remove('show');
+        }, 500);
+    }
+}
+
+// リアルタイム更新のスケジューリング（デバウンス付き）
+function scheduleUpdate() {
+    clearTimeout(updateTimeout);
+    updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+}
+
+// イベントリスナーの設定
+function setupEventListeners() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+
+    if (!htmlEditor || !cssEditor) return;
+
+    // inputイベントでリアルタイム更新
+    htmlEditor.addEventListener('input', scheduleUpdate);
+    cssEditor.addEventListener('input', scheduleUpdate);
+
+    // 特定のキー（Enter、Space、Delete等）では即座に更新
+    const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+    htmlEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    cssEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    // ペースト時は即座に更新
+    htmlEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    cssEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    // タブボタンのイベントリスナー
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            switchTab(this.dataset.tab);
+        });
+    });
+}
+    </script>
+</body>
+</html>

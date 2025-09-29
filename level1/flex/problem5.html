@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題5: flex-directionの影響 - Flexbox</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+    <style>
+        /* インラインコードエディタのスタイル */
+        .interactive-editor-section {
+            margin: 2rem 0;
+        }
+
+        .code-playground {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ★上部のエディタエリア */
+        .editor-container {
+            border-bottom: 2px solid #2196F3;  /* ★青いボーダー */
+            background: #1e1e1e;  /* ★ダーク背景 */
+        }
+
+        /* ★タブボタンのスタイル */
+        .editor-tabs {
+            display: flex;
+            background: #2d2d30;  /* ★ダークグレー */
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #969696;  /* ★グレーの文字 */
+            transition: all 0.3s;
+            position: relative;
+            border-right: 1px solid #3e3e42;
+        }
+
+        .tab-btn:last-child {
+            border-right: none;
+        }
+
+        .tab-btn:hover {
+            background: #1e1e1e;  /* ★ホバー時は少し暗く */
+            color: #cccccc;
+        }
+
+        .tab-btn.active {
+            background: #1e1e1e;  /* ★エディタと同じ背景色 */
+            color: #fff;  /* ★白文字 */
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #2196F3;
+        }
+
+        /* ★エディタパネル */
+        .editor-panel {
+            height: 250px;
+            position: relative;
+            background: #1e1e1e;  /* ★ダーク背景 */
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 100%;
+            padding: 1rem;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border: none;
+            resize: none;
+            background: #1e1e1e;  /* ★ダークグレーの背景 */
+            color: #d4d4d4;       /* ★明るいグレーの文字 */
+            tab-size: 2;
+            caret-color: #fff;    /* ★カーソルを白に */
+        }
+
+        .code-editor:focus {
+            outline: none;
+            background: #1a1a1a;  /* ★フォーカス時は少し暗く */
+        }
+
+        /* ★プレースホルダーの色も調整 */
+        .code-editor::placeholder {
+            color: #666;
+        }
+
+        /* ★選択テキストの背景色 */
+        .code-editor::selection {
+            background: #264f78;
+            color: #fff;
+        }
+
+        /* ★各エディタのdisplay管理 */
+        .editor-content {
+            display: none;
+        }
+
+        .editor-content.active {
+            display: block;
+        }
+
+        /* ★下部の結果プレビュー（常時表示） */
+        .preview-container {
+            height: 350px;
+            position: relative;
+            background: #f5f5f5;
+            border-top: 1px solid #3e3e42;  /* ★ダークグレーのボーダー */
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* ★リアルタイム更新インジケータ */
+        .update-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .update-status.show {
+            opacity: 1;
+        }
+
+        .update-status.show {
+            opacity: 1;
+        }
+
+        .update-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ★プレビューラベル */
+        .preview-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #2196F3;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#flex">Flexbox</a>
+            <span>&gt;</span>
+            <span>問題5</span>
+        </nav>
+        <h1>問題5: flex-directionの影響</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>flex-direction: column</code>に変更したら、<code>justify-content</code>と<code>align-items</code>が意図と逆の動作をするようになりました。なぜでしょうか？</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;div class="item"&gt;Item 1&lt;/div&gt;
+  &lt;div class="item"&gt;Item 2&lt;/div&gt;
+  &lt;div class="item"&gt;Item 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS（row方向）</h3>
+                <pre><code>.container {
+  display: flex;
+  flex-direction: row;  /* 横方向 */
+  justify-content: center;  /* 横方向の中央寄せ */
+  align-items: center;      /* 縦方向の中央寄せ */
+  height: 200px;
+  background-color: #e8e8e8;
+}
+
+.item {
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: #FF6B6B;
+  color: white;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>row方向の結果</h3>
+                <div style="display: flex; flex-direction: row; justify-content: center; align-items: center; height: 200px; background-color: #e8e8e8;">
+                    <div style="padding: 10px 20px; margin: 5px; background-color: #FF6B6B; color: white;">Item 1</div>
+                    <div style="padding: 10px 20px; margin: 5px; background-color: #FF6B6B; color: white;">Item 2</div>
+                    <div style="padding: 10px 20px; margin: 5px; background-color: #FF6B6B; color: white;">Item 3</div>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS（column方向に変更）</h3>
+                <pre><code>.container {
+  display: flex;
+  flex-direction: column;  /* 縦方向に変更 */
+  justify-content: center;  /* 期待：横中央 → 実際：縦中央 */
+  align-items: center;      /* 期待：縦中央 → 実際：横中央 */
+  height: 200px;
+  background-color: #e8e8e8;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>column方向の結果</h3>
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 200px; background-color: #e8e8e8;">
+                    <div style="padding: 10px 20px; margin: 5px; background-color: #FF6B6B; color: white;">Item 1</div>
+                    <div style="padding: 10px 20px; margin: 5px; background-color: #FF6B6B; color: white;">Item 2</div>
+                    <div style="padding: 10px 20px; margin: 5px; background-color: #FF6B6B; color: white;">Item 3</div>
+                </div>
+                <p class="demo-note">※ justify-contentとalign-itemsの効果が入れ替わったように見えます</p>
+            </div>
+        </section>
+
+        <!-- ★改良版インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>flex-direction</code> を <code>row</code> と <code>column</code> に変更して、違いを確認してみましょう。</p>
+
+            <div class="code-playground">
+                <!-- ★上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="container">
+  <div class="item">Item 1</div>
+  <div class="item">Item 2</div>
+  <div class="item">Item 3</div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.container {
+  display: flex;
+  flex-direction: row;  /* row ↔ column で変更してみよう */
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: #e8e8e8;
+}
+
+.item {
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: #FF6B6B;
+  color: white;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>justify-content</code>は常に<strong>主軸</strong>（main axis）方向の配置を制御します。</p>
+                    <p><code>align-items</code>は常に<strong>交差軸</strong>（cross axis）方向の配置を制御します。</p>
+                    <p><code>flex-direction</code>を変更すると、主軸と交差軸の方向が変わります。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p><code>flex-direction</code>を変更すると、<strong>主軸と交差軸の方向が入れ替わる</strong>ため、<code>justify-content</code>と<code>align-items</code>が制御する方向も変わります。</p>
+
+                    <div class="technical-explanation">
+                        <h4>軸の変化</h4>
+                        <table class="axis-table">
+                            <thead>
+                                <tr>
+                                    <th>flex-direction</th>
+                                    <th>主軸（main axis）</th>
+                                    <th>交差軸（cross axis）</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>row</code></td>
+                                    <td>横方向（左→右）</td>
+                                    <td>縦方向（上→下）</td>
+                                </tr>
+                                <tr>
+                                    <td><code>row-reverse</code></td>
+                                    <td>横方向（右→左）</td>
+                                    <td>縦方向（上→下）</td>
+                                </tr>
+                                <tr>
+                                    <td><code>column</code></td>
+                                    <td>縦方向（上→下）</td>
+                                    <td>横方向（左→右）</td>
+                                </tr>
+                                <tr>
+                                    <td><code>column-reverse</code></td>
+                                    <td>縦方向（下→上）</td>
+                                    <td>横方向（左→右）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>プロパティと軸の関係</h3>
+                    <div class="property-axis-relation">
+                        <div class="axis-demo">
+                            <h4>flex-direction: row の場合</h4>
+                            <ul>
+                                <li><code>justify-content</code> → <strong>横方向</strong>（主軸）</li>
+                                <li><code>align-items</code> → <strong>縦方向</strong>（交差軸）</li>
+                            </ul>
+                            <div style="display: flex; position: relative; height: 150px; background-color: #f5f5f5; padding: 20px;">
+                                <div style="position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: #FF6B6B;">
+                                    <span style="position: absolute; right: -5px; top: -10px; color: #FF6B6B; font-size: 12px;">主軸 →</span>
+                                </div>
+                                <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #4CAF50;">
+                                    <span style="position: absolute; bottom: -20px; left: -20px; color: #4CAF50; font-size: 12px;">交差軸 ↓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="axis-demo">
+                            <h4>flex-direction: column の場合</h4>
+                            <ul>
+                                <li><code>justify-content</code> → <strong>縦方向</strong>（主軸）</li>
+                                <li><code>align-items</code> → <strong>横方向</strong>（交差軸）</li>
+                            </ul>
+                            <div style="display: flex; position: relative; height: 150px; background-color: #f5f5f5; padding: 20px;">
+                                <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #FF6B6B;">
+                                    <span style="position: absolute; bottom: -20px; left: -20px; color: #FF6B6B; font-size: 12px;">主軸 ↓</span>
+                                </div>
+                                <div style="position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: #4CAF50;">
+                                    <span style="position: absolute; right: -5px; top: -10px; color: #4CAF50; font-size: 12px;">交差軸 →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>実用例：完全な中央配置</h3>
+                    <div class="code-container">
+                        <h4>flex-direction: row での中央配置</h4>
+                        <pre><code>.container-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;  /* 横中央 */
+  align-items: center;      /* 縦中央 */
+  height: 200px;
+}</code></pre>
+                    </div>
+
+                    <div class="code-container">
+                        <h4>flex-direction: column での中央配置</h4>
+                        <pre><code>.container-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* 縦中央 */
+  align-items: center;      /* 横中央 */
+  height: 200px;
+}</code></pre>
+                    </div>
+
+                    <h3>よくある使用パターン</h3>
+                    <div class="patterns">
+                        <div class="code-container">
+                            <h4>縦並びのナビゲーション</h4>
+                            <pre><code>.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;  /* 上寄せ */
+  align-items: stretch;          /* 横幅いっぱい */
+}</code></pre>
+                        </div>
+
+                        <div class="code-container">
+                            <h4>カードの縦積み</h4>
+                            <pre><code>.card-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;  /* 均等配置 */
+  align-items: center;              /* 横中央 */
+  min-height: 100vh;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li><code>justify-content</code>は常に<strong>主軸方向</strong>を制御（方向に依存しない）</li>
+                            <li><code>align-items</code>は常に<strong>交差軸方向</strong>を制御（方向に依存しない）</li>
+                            <li><code>flex-direction</code>を変更すると主軸と交差軸が入れ替わる</li>
+                            <li>「横中央・縦中央」ではなく「主軸中央・交差軸中央」で考える</li>
+                            <li>デバッグ時は、まず<code>flex-direction</code>の値を確認する</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem4.html" class="nav-link prev">前の問題へ</a>
+            <a href="../index.html#flex" class="nav-link next">問題一覧へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // ★グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // ★初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // ★タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // ★プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // ★リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // ★イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>

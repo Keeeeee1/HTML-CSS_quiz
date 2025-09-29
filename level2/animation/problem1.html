@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題1: アニメーションが動かない - アニメーション</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル2</a>
+            <span>&gt;</span>
+            <a href="../index.html#animation">アニメーション</a>
+            <span>&gt;</span>
+            <span>問題1</span>
+        </nav>
+        <h1>問題1: アニメーションが動かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p>@keyframesで定義したアニメーションが動作しません。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="loading-spinner"&gt;
+  &lt;div class="spinner"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  /* animation プロパティを追加 */
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="padding: 40px; background-color: #f5f5f5;">
+                    <div style="width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #3498db; border-radius: 50%; margin: 0 auto;"></div>
+                </div>
+                <p class="demo-note">※ アニメーションが動作していません</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false"><div class="loading-spinner">
+  <div class="spinner"></div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  padding: 40px;
+  background-color: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  /* animation: spin 2s linear infinite; を追加してみよう！ */
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p>@keyframesで定義したアニメーションを適用するには何が必要でしょうか？</p>
+                    <p>要素に<code>animation</code>プロパティを設定する必要があります。</p>
+                    <p>animationプロパティには、名前、時間、タイミング関数などを指定します。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>@keyframesで定義したアニメーションを要素に適用するには<code>animation</code>プロパティが必要です。</p>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>animationプロパティを追加</h4>
+                        <div class="code-container">
+                            <pre><code>.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  <span class="highlight">animation: spin 2s linear infinite;</span>
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li>@keyframesとanimationプロパティは必ずセット</li>
+                            <li>アニメーション名は正確に一致させる</li>
+                            <li>durationの指定は必須</li>
+                            <li>infiniteで無限ループ</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="../index.html#animation" class="nav-link prev">問題一覧へ</a>
+            <a href="problem2.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+// インタラクティブエディタのJavaScript
+
+// グローバル変数
+let updateTimeout;
+let currentTab = 'html';
+
+// 初期化：ページ読み込み時にプレビューを表示
+window.addEventListener('DOMContentLoaded', function() {
+    updatePreview();
+    setupEventListeners();
+});
+
+// タブ切り替え関数
+function switchTab(tabName) {
+    currentTab = tabName;
+
+    // タブボタンのアクティブ状態を更新
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    // エディタパネルの表示切り替え
+    document.querySelectorAll('.editor-content').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    const targetPanel = document.getElementById(`${tabName}-panel`);
+    if (targetPanel) {
+        targetPanel.classList.add('active');
+    }
+
+    // タブ切り替え時もプレビューを更新
+    updatePreview();
+}
+
+// プレビュー更新関数（srcdoc使用）
+function updatePreview() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+    const preview = document.getElementById('preview-frame');
+    const status = document.getElementById('update-status');
+
+    // エディタが存在しない場合は終了
+    if (!htmlEditor || !cssEditor || !preview) return;
+
+    const htmlCode = htmlEditor.value;
+    const cssCode = cssEditor.value;
+
+    // 更新インジケータを表示
+    if (status) {
+        status.classList.add('show');
+    }
+
+    // HTMLとCSSを合成
+    const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+    // srcdoc属性で即座に更新
+    preview.srcdoc = fullHTML;
+
+    // 更新インジケータを500ms後に非表示
+    if (status) {
+        setTimeout(() => {
+            status.classList.remove('show');
+        }, 500);
+    }
+}
+
+// リアルタイム更新のスケジューリング（デバウンス付き）
+function scheduleUpdate() {
+    clearTimeout(updateTimeout);
+    updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+}
+
+// イベントリスナーの設定
+function setupEventListeners() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+
+    if (!htmlEditor || !cssEditor) return;
+
+    // inputイベントでリアルタイム更新
+    htmlEditor.addEventListener('input', scheduleUpdate);
+    cssEditor.addEventListener('input', scheduleUpdate);
+
+    // 特定のキー（Enter、Space、Delete等）では即座に更新
+    const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+    htmlEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    cssEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    // ペースト時は即座に更新
+    htmlEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    cssEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    // タブボタンのイベントリスナー
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            switchTab(this.dataset.tab);
+        });
+    });
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題2: fixedが画面外に - Position</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#position">Position</a>
+            <span>&gt;</span>
+            <span>問題2</span>
+        </nav>
+        <h1>問題2: fixedが画面外に</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>position: fixed</code>で固定したナビゲーションバーがコンテンツを隠してしまいます。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;nav class="fixed-nav"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;ホーム&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;サービス&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;お問い合わせ&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;main class="main-content"&gt;
+  &lt;h1&gt;ページタイトル&lt;/h1&gt;
+  &lt;p&gt;メインコンテンツがここに入ります。&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.fixed-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  /* z-indexなし */
+}
+
+.main-content {
+  /* marginやpaddingなし */
+  background-color: #f9f9f9;
+}
+
+.main-content h1 {
+  margin-top: 0;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="position: relative; height: 300px; overflow: auto; border: 2px solid #ddd;">
+                    <div style="position: fixed; top: 0; left: 0; width: 100%; background-color: #333; color: white; padding: 15px; z-index: 10;">
+                        <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 20px;">
+                            <li><a href="#" style="color: white; text-decoration: none;">ホーム</a></li>
+                            <li><a href="#" style="color: white; text-decoration: none;">サービス</a></li>
+                            <li><a href="#" style="color: white; text-decoration: none;">お問い合わせ</a></li>
+                        </ul>
+                    </div>
+                    <div style="background-color: #f9f9f9; padding: 20px;">
+                        <h1 style="margin-top: 0;">ページタイトル</h1>
+                        <p>メインコンテンツがここに入ります。ナビゲーションバーの下に隠れてしまっています。</p>
+                        <p>スクロールしてもナビゲーションは固定されたままです。</p>
+                        <p>追加のコンテンツ...</p>
+                        <p>追加のコンテンツ...</p>
+                        <p>追加のコンテンツ...</p>
+                    </div>
+                </div>
+                <p class="demo-note">※ コンテンツの上部がナビゲーションに隠れてしまいます</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>/* z-indexなし */</code> の部分に <code>z-index: 100;</code> を追加し、<code>.main-content</code> に <code>padding-top: 60px;</code> を追加してみましょう。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<nav class="fixed-nav">
+  <ul>
+    <li><a href="#">ホーム</a></li>
+    <li><a href="#">サービス</a></li>
+    <li><a href="#">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<main class="main-content">
+  <h1>ページタイトル</h1>
+  <p>メインコンテンツがここに入ります。</p>
+  <p>追加のコンテンツ...</p>
+  <p>追加のコンテンツ...</p>
+  <p>追加のコンテンツ...</p>
+  <p>追加のコンテンツ...</p>
+  <p>追加のコンテンツ...</p>
+</main></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.fixed-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  /* z-indexなし */
+}
+
+.fixed-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.fixed-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.main-content {
+  /* marginやpaddingなし */
+  background-color: #f9f9f9;
+  padding: 20px;
+  min-height: 150vh;
+}
+
+.main-content h1 {
+  margin-top: 0;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>position: fixed</code>の要素は通常のドキュメントフローから除外されます。</p>
+                    <p>そのため、他の要素は固定要素の存在を認識せず、その下に配置されてしまいます。</p>
+                    <p>コンテンツ側に適切な<strong>スペース</strong>を確保する必要があります。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p><code>position: fixed</code>の要素はドキュメントフローから除外されるため、後続の要素はその存在を認識せず、ページの最上部から始まってしまいます。</p>
+
+                    <div class="technical-explanation">
+                        <h4>fixedの特性</h4>
+                        <ul>
+                            <li>ビューポートを基準に配置される</li>
+                            <li>スクロールしても位置が固定される</li>
+                            <li>ドキュメントフローから完全に除外される</li>
+                            <li>他の要素に影響を与えない（スペースを占有しない）</li>
+                        </ul>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: メインコンテンツにpadding-topを追加</h4>
+                        <div class="code-container">
+                            <pre><code>.fixed-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  <span class="highlight">z-index: 100;</span>  /* 追加：他の要素の上に表示 */
+}
+
+.main-content {
+  <span class="highlight">padding-top: 60px;</span>  /* 追加：ナビの高さ分の余白 */
+  background-color: #f9f9f9;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: メインコンテンツにmargin-topを追加</h4>
+                        <div class="code-container">
+                            <pre><code>.main-content {
+  <span class="highlight">margin-top: 60px;</span>  /* ナビの高さ分の余白 */
+  background-color: #f9f9f9;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法3: CSS変数で高さを管理（推奨）</h4>
+                        <div class="code-container">
+                            <pre><code>:root {
+  <span class="highlight">--nav-height: 60px;</span>  /* ナビの高さを変数で管理 */
+}
+
+.fixed-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  <span class="highlight">height: var(--nav-height);</span>
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.main-content {
+  <span class="highlight">padding-top: var(--nav-height);</span>  /* 変数を使用 */
+  background-color: #f9f9f9;
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="position: relative; height: 300px; overflow: auto; border: 2px solid #ddd;">
+                                <div style="position: sticky; top: 0; left: 0; width: 100%; background-color: #333; color: white; padding: 15px; z-index: 10;">
+                                    <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 20px;">
+                                        <li><a href="#" style="color: white; text-decoration: none;">ホーム</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">サービス</a></li>
+                                        <li><a href="#" style="color: white; text-decoration: none;">お問い合わせ</a></li>
+                                    </ul>
+                                </div>
+                                <div style="background-color: #f9f9f9; padding: 20px;">
+                                    <h1 style="margin-top: 0;">ページタイトル</h1>
+                                    <p>メインコンテンツがここに入ります。ナビゲーションバーと重ならずに表示されます。</p>
+                                    <p>スクロールしてもナビゲーションは固定されたままです。</p>
+                                    <p>追加のコンテンツ...</p>
+                                    <p>追加のコンテンツ...</p>
+                                    <p>追加のコンテンツ...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>position: fixedとstickyの比較</h3>
+                    <div class="technical-explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>特性</th>
+                                    <th>fixed</th>
+                                    <th>sticky</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>基準位置</td>
+                                    <td>ビューポート</td>
+                                    <td>スクロールコンテナ</td>
+                                </tr>
+                                <tr>
+                                    <td>フロー</td>
+                                    <td>除外される</td>
+                                    <td>維持される</td>
+                                </tr>
+                                <tr>
+                                    <td>スペース</td>
+                                    <td>占有しない</td>
+                                    <td>占有する</td>
+                                </tr>
+                                <tr>
+                                    <td>余白対策</td>
+                                    <td>必要</td>
+                                    <td>不要</td>
+                                </tr>
+                                <tr>
+                                    <td>使用場面</td>
+                                    <td>常時固定要素</td>
+                                    <td>スクロール時固定</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li><code>position: fixed</code>の要素にはz-indexを設定</li>
+                            <li>固定要素の高さ分、コンテンツ側に余白を確保</li>
+                            <li>CSS変数を使うと高さの管理が楽になる</li>
+                            <li><code>position: sticky</code>も検討する（フローを維持）</li>
+                            <li>レスポンシブ対応時は高さの変化に注意</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem1.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem3.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // 初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>

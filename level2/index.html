@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レベル2 - HTML/CSS レイアウト問題集</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .level-header {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            bottom: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .level-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .level-description {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .category {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-header {
+            padding: 1.5rem;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .category-header.responsive {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .category-header.animation {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .category-header.transform {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .category-description {
+            padding: 0 1.5rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .problem-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .problem-item {
+            border-top: 1px solid #eee;
+        }
+
+        .problem-item a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .problem-item a:hover {
+            background-color: #f8f9fa;
+        }
+
+        .problem-number {
+            display: inline-block;
+            width: 60px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .problem-title {
+            color: #2196F3;
+        }
+
+        .breadcrumb {
+            padding: 1rem 2rem;
+            background-color: #f8f9fa;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            margin: 0 0.5rem;
+            color: #999;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            margin-top: 4rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav class="breadcrumb">
+        <a href="../index.html">トップ</a>
+        <span>&gt;</span>
+        <span>レベル2</span>
+    </nav>
+
+    <header class="level-header">
+        <h1>レベル2: 中級編<span class="difficulty-badge">中級</span></h1>
+        <p class="level-description">レスポンシブデザイン、アニメーション、トランスフォームの問題に挑戦！</p>
+    </header>
+
+    <main class="categories">
+        <section class="category" id="responsive">
+            <div class="category-header responsive">
+                <h2>レスポンシブデザイン</h2>
+            </div>
+            <p class="category-description">メディアクエリやビューポート単位の問題</p>
+            <ul class="problem-list">
+                <li class="problem-item">
+                    <a href="responsive/problem1.html">
+                        <span class="problem-number">問題1:</span>
+                        <span class="problem-title">メディアクエリが効かない</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="responsive/problem2.html">
+                        <span class="problem-number">問題2:</span>
+                        <span class="problem-title">ビューポート単位の落とし穴</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="responsive/problem3.html">
+                        <span class="problem-number">問題3:</span>
+                        <span class="problem-title">画像がはみ出す</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="responsive/problem4.html">
+                        <span class="problem-number">問題4:</span>
+                        <span class="problem-title">フォントサイズの調整</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="responsive/problem5.html">
+                        <span class="problem-number">問題5:</span>
+                        <span class="problem-title">グリッドレイアウトのブレイクポイント</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="animation">
+            <div class="category-header animation">
+                <h2>アニメーション</h2>
+            </div>
+            <p class="category-description">CSS アニメーションとトランジションの問題</p>
+            <ul class="problem-list">
+                <li class="problem-item">
+                    <a href="animation/problem1.html">
+                        <span class="problem-number">問題1:</span>
+                        <span class="problem-title">アニメーションが動かない</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="animation/problem2.html">
+                        <span class="problem-number">問題2:</span>
+                        <span class="problem-title">トランジションの遅延</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="animation/problem3.html">
+                        <span class="problem-number">問題3:</span>
+                        <span class="problem-title">無限ループが止まらない</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="animation/problem4.html">
+                        <span class="problem-number">問題4:</span>
+                        <span class="problem-title">キーフレームの順序</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="animation/problem5.html">
+                        <span class="problem-number">問題5:</span>
+                        <span class="problem-title">パフォーマンスの問題</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="category" id="transform">
+            <div class="category-header transform">
+                <h2>トランスフォーム</h2>
+            </div>
+            <p class="category-description">2D/3D変形とperspectiveの問題</p>
+            <ul class="problem-list">
+                <li class="problem-item">
+                    <a href="transform/problem1.html">
+                        <span class="problem-number">問題1:</span>
+                        <span class="problem-title">回転の中心がずれる</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="transform/problem2.html">
+                        <span class="problem-number">問題2:</span>
+                        <span class="problem-title">3D効果が表示されない</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="transform/problem3.html">
+                        <span class="problem-number">問題3:</span>
+                        <span class="problem-title">スケールで文字がぼやける</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="transform/problem4.html">
+                        <span class="problem-number">問題4:</span>
+                        <span class="problem-title">複数の変形の順序</span>
+                    </a>
+                </li>
+                <li class="problem-item">
+                    <a href="transform/problem5.html">
+                        <span class="problem-number">問題5:</span>
+                        <span class="problem-title">カードフリップ効果</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+</body>
+</html>

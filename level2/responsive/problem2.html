@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題2: ビューポート単位の落とし穴 - レスポンシブ</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル2</a>
+            <span>&gt;</span>
+            <a href="../index.html#responsive">レスポンシブ</a>
+            <span>&gt;</span>
+            <span>問題2</span>
+        </nav>
+        <h1>問題2: ビューポート単位の落とし穴</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>100vh</code>を使ったフルスクリーンセクションが、モバイルブラウザでスクロールバーが表示されてしまいます。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="hero-section"&gt;
+  &lt;h1&gt;フルスクリーンヒーロー&lt;/h1&gt;
+  &lt;p&gt;画面いっぱいに表示されるはず&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="next-section"&gt;
+  &lt;h2&gt;次のセクション&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.hero-section {
+  height: 100vh;  /* 問題の原因 */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.next-section {
+  padding: 50px;
+  background-color: #f5f5f5;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <p class="demo-note">※ モバイルブラウザでアドレスバーが表示されている時、100vhがビューポートより高くなります</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false"><div class="hero-section">
+  <h1>フルスクリーンヒーロー</h1>
+  <p>画面いっぱいに表示されるはず</p>
+</div>
+<div class="next-section">
+  <h2>次のセクション</h2>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">.hero-section {
+  height: 100vh;  /* 問題の原因 */
+  /* height: 100dvh; を試してみよう！ */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.next-section {
+  padding: 50px;
+  background-color: #f5f5f5;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p>モバイルブラウザの<code>100vh</code>は、アドレスバーを含めた高さになることがあります。</p>
+                    <p>より安全な高さの指定方法や、CSS変数を使った解決策があります。</p>
+                    <p>新しいビューポート単位も検討してみましょう。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>モバイルブラウザでは、100vhがアドレスバーを含む高さになるため、実際の表示領域より高くなってしまいます。</p>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: min-heightとheightの組み合わせ</h4>
+                        <div class="code-container">
+                            <pre><code>.hero-section {
+  <span class="highlight">min-height: 100vh;</span>
+  <span class="highlight">min-height: -webkit-fill-available;</span>  /* iOS Safari対応 */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: 新しいビューポート単位（dvh）</h4>
+                        <div class="code-container">
+                            <pre><code>.hero-section {
+  <span class="highlight">height: 100vh;</span>  /* フォールバック */
+  <span class="highlight">height: 100dvh;</span>  /* 動的ビューポート高さ */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法3: JavaScriptでカスタムプロパティを設定</h4>
+                        <div class="code-container">
+                            <pre><code>// JavaScript
+const setVH = () => {
+  const vh = window.innerHeight * 0.01;
+  document.documentElement.style.setProperty('--vh', `${vh}px`);
+};
+
+setVH();
+window.addEventListener('resize', setVH);
+
+// CSS
+.hero-section {
+  height: 100vh;  /* フォールバック */
+  <span class="highlight">height: calc(var(--vh, 1vh) * 100);</span>
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>新しいビューポート単位</h3>
+                    <div class="technical-explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>単位</th>
+                                    <th>説明</th>
+                                    <th>使用場面</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>vh/vw</code></td>
+                                    <td>従来のビューポート単位</td>
+                                    <td>デスクトップ向け</td>
+                                </tr>
+                                <tr>
+                                    <td><code>dvh/dvw</code></td>
+                                    <td>動的ビューポート</td>
+                                    <td>モバイル対応</td>
+                                </tr>
+                                <tr>
+                                    <td><code>svh/svw</code></td>
+                                    <td>小さいビューポート</td>
+                                    <td>最小表示領域</td>
+                                </tr>
+                                <tr>
+                                    <td><code>lvh/lvw</code></td>
+                                    <td>大きいビューポート</td>
+                                    <td>最大表示領域</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li>モバイルブラウザの100vhは予想より大きい</li>
+                            <li>新しいビューポート単位（dvh）が推奨</li>
+                            <li>フォールバックを必ず用意する</li>
+                            <li>-webkit-fill-availableでiOS対応</li>
+                            <li>JavaScriptソリューションも検討</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem1.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem3.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+// インタラクティブエディタのJavaScript
+
+// グローバル変数
+let updateTimeout;
+let currentTab = 'html';
+
+// 初期化：ページ読み込み時にプレビューを表示
+window.addEventListener('DOMContentLoaded', function() {
+    updatePreview();
+    setupEventListeners();
+});
+
+// タブ切り替え関数
+function switchTab(tabName) {
+    currentTab = tabName;
+
+    // タブボタンのアクティブ状態を更新
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    // エディタパネルの表示切り替え
+    document.querySelectorAll('.editor-content').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    const targetPanel = document.getElementById(`${tabName}-panel`);
+    if (targetPanel) {
+        targetPanel.classList.add('active');
+    }
+
+    // タブ切り替え時もプレビューを更新
+    updatePreview();
+}
+
+// プレビュー更新関数（srcdoc使用）
+function updatePreview() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+    const preview = document.getElementById('preview-frame');
+    const status = document.getElementById('update-status');
+
+    // エディタが存在しない場合は終了
+    if (!htmlEditor || !cssEditor || !preview) return;
+
+    const htmlCode = htmlEditor.value;
+    const cssCode = cssEditor.value;
+
+    // 更新インジケータを表示
+    if (status) {
+        status.classList.add('show');
+    }
+
+    // HTMLとCSSを合成
+    const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+    // srcdoc属性で即座に更新
+    preview.srcdoc = fullHTML;
+
+    // 更新インジケータを500ms後に非表示
+    if (status) {
+        setTimeout(() => {
+            status.classList.remove('show');
+        }, 500);
+    }
+}
+
+// リアルタイム更新のスケジューリング（デバウンス付き）
+function scheduleUpdate() {
+    clearTimeout(updateTimeout);
+    updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+}
+
+// イベントリスナーの設定
+function setupEventListeners() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+
+    if (!htmlEditor || !cssEditor) return;
+
+    // inputイベントでリアルタイム更新
+    htmlEditor.addEventListener('input', scheduleUpdate);
+    cssEditor.addEventListener('input', scheduleUpdate);
+
+    // 特定のキー（Enter、Space、Delete等）では即座に更新
+    const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+    htmlEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    cssEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    // ペースト時は即座に更新
+    htmlEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    cssEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    // タブボタンのイベントリスナー
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            switchTab(this.dataset.tab);
+        });
+    });
+}
+    </script>
+</body>
+</html>

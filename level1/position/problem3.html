@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題3: z-indexが効かない - Position</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#position">Position</a>
+            <span>&gt;</span>
+            <span>問題3</span>
+        </nav>
+        <h1>問題3: z-indexが効かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>z-index: 999</code>を設定したのに、要素が他の要素の下に隠れてしまいます。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;div class="box1"&gt;ボックス1&lt;/div&gt;
+  &lt;div class="box2"&gt;ボックス2（上に表示したい）&lt;/div&gt;
+  &lt;div class="box3"&gt;ボックス3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.container {
+  position: relative;
+  height: 200px;
+}
+
+.box1 {
+  /* positionなし */
+  width: 150px;
+  height: 100px;
+  background-color: #4CAF50;
+  z-index: 1;
+}
+
+.box2 {
+  /* positionなし */
+  width: 150px;
+  height: 100px;
+  background-color: #2196F3;
+  margin-top: -50px;
+  margin-left: 50px;
+  z-index: 999; /* 効いていない */
+}
+
+.box3 {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  background-color: #FF9800;
+  margin-top: -50px;
+  margin-left: 100px;
+  z-index: 2;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="position: relative; height: 200px; background-color: #f5f5f5; padding: 20px;">
+                    <div style="width: 150px; height: 100px; background-color: #4CAF50; color: white; padding: 10px; box-sizing: border-box;">ボックス1</div>
+                    <div style="width: 150px; height: 100px; background-color: #2196F3; margin-top: -50px; margin-left: 50px; color: white; padding: 10px; box-sizing: border-box;">ボックス2（上に表示したい）</div>
+                    <div style="position: relative; width: 150px; height: 100px; background-color: #FF9800; margin-top: -50px; margin-left: 100px; z-index: 2; color: white; padding: 10px; box-sizing: border-box;">ボックス3</div>
+                </div>
+                <p class="demo-note">※ ボックス2のz-indexが999なのに、ボックス3の下に隠れています</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>.box2</code> に <code>position: relative;</code> を追加して、z-indexが効くようにしてみましょう。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="container">
+  <div class="box1">ボックス1</div>
+  <div class="box2">ボックス2（上に表示したい）</div>
+  <div class="box3">ボックス3</div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.container {
+  position: relative;
+  height: 200px;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.box1 {
+  /* positionなし */
+  width: 150px;
+  height: 100px;
+  background-color: #4CAF50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.box2 {
+  /* positionなし */
+  width: 150px;
+  height: 100px;
+  background-color: #2196F3;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -50px;
+  margin-left: 50px;
+  z-index: 999; /* 効いていない */
+}
+
+.box3 {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  background-color: #FF9800;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -50px;
+  margin-left: 100px;
+  z-index: 2;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>z-index</code>プロパティは<strong>位置指定された要素</strong>にのみ有効です。</p>
+                    <p>「位置指定された要素」とは、<code>position</code>が<code>static</code>以外の値を持つ要素のことです。</p>
+                    <p>z-indexを適用したい要素の<code>position</code>プロパティを確認してみましょう。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>ボックス2に<code>position</code>プロパティが設定されていないため、<code>z-index</code>が効いていません。z-indexは位置指定された要素にのみ有効です。</p>
+
+                    <div class="technical-explanation">
+                        <h4>z-indexが効く条件</h4>
+                        <ul>
+                            <li><code>position: relative</code></li>
+                            <li><code>position: absolute</code></li>
+                            <li><code>position: fixed</code></li>
+                            <li><code>position: sticky</code></li>
+                            <li><code>display: flex</code>または<code>display: grid</code>の子要素（特殊ケース）</li>
+                        </ul>
+                        <p><strong>注意：</strong><code>position: static</code>（デフォルト）では効きません</p>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>box2にposition: relativeを追加</h4>
+                        <div class="code-container">
+                            <pre><code>.box1 {
+  <span class="highlight">position: relative;</span>  /* 追加 */
+  width: 150px;
+  height: 100px;
+  background-color: #4CAF50;
+  z-index: 1;
+}
+
+.box2 {
+  <span class="highlight">position: relative;</span>  /* 追加：これでz-indexが有効に */
+  width: 150px;
+  height: 100px;
+  background-color: #2196F3;
+  margin-top: -50px;
+  margin-left: 50px;
+  z-index: 999;  /* これで効くようになる */
+}
+
+.box3 {
+  position: relative;  /* 既に設定済み */
+  width: 150px;
+  height: 100px;
+  background-color: #FF9800;
+  margin-top: -50px;
+  margin-left: 100px;
+  z-index: 2;
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="position: relative; height: 200px; background-color: #f5f5f5; padding: 20px;">
+                                <div style="position: relative; width: 150px; height: 100px; background-color: #4CAF50; z-index: 1; color: white; padding: 10px; box-sizing: border-box;">ボックス1</div>
+                                <div style="position: relative; width: 150px; height: 100px; background-color: #2196F3; margin-top: -50px; margin-left: 50px; z-index: 999; color: white; padding: 10px; box-sizing: border-box;">ボックス2（最前面）</div>
+                                <div style="position: relative; width: 150px; height: 100px; background-color: #FF9800; margin-top: -50px; margin-left: 100px; z-index: 2; color: white; padding: 10px; box-sizing: border-box;">ボックス3</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>スタッキングコンテキストの理解</h3>
+                    <div class="technical-explanation">
+                        <h4>重なり順序の決定要因（優先順位順）</h4>
+                        <ol>
+                            <li>スタッキングコンテキストの階層</li>
+                            <li>z-indexの値（大きいほど上）</li>
+                            <li>HTMLの順序（後の要素が上）</li>
+                        </ol>
+
+                        <h4>新しいスタッキングコンテキストが作られる条件</h4>
+                        <ul>
+                            <li><code>position: absolute/relative</code> + <code>z-index</code>（auto以外）</li>
+                            <li><code>position: fixed/sticky</code></li>
+                            <li><code>opacity</code> &lt; 1</li>
+                            <li><code>transform</code>、<code>filter</code>、<code>perspective</code>などのCSSプロパティ</li>
+                            <li><code>display: flex/grid</code>の子要素でz-indexを持つ</li>
+                        </ul>
+                    </div>
+
+                    <h3>よくあるz-indexの問題と解決策</h3>
+                    <div class="code-container">
+                        <pre><code>/* ❌ 効かない例 */
+.element {
+  z-index: 9999;  /* positionがないので無効 */
+}
+
+/* ✅ 修正例1：最小限の変更 */
+.element {
+  position: relative;  /* 追加 */
+  z-index: 9999;
+}
+
+/* ✅ 修正例2：絶対配置が必要な場合 */
+.element {
+  position: absolute;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+}
+
+/* ⚠️ 親要素のz-indexに注意 */
+.parent {
+  position: relative;
+  z-index: 1;  /* 子要素は親のコンテキスト内でのみ有効 */
+}
+.child {
+  position: absolute;
+  z-index: 999;  /* 親より高くても、親のコンテキスト外の要素には負ける */
+}</code></pre>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li><code>z-index</code>にはpositionが必要（static以外）</li>
+                            <li>最も簡単な解決策は<code>position: relative</code>を追加</li>
+                            <li>z-indexの値は相対的（999でも1でも上下関係が重要）</li>
+                            <li>親要素のスタッキングコンテキストの影響を受ける</li>
+                            <li>DevToolsで要素のz-indexとpositionを確認する習慣を</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem2.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem4.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // 初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>

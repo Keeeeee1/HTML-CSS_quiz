@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(for:*)",
+      "Bash(done)",
+      "Bash(do echo \"Processing: $file\")",
+      "Bash(do echo \"File: $file\")",
+      "Bash(if [[ -f \"$file\" ]])",
+      "Bash(then echo \"Exists\")",
+      "Bash(else echo \"Not found\")",
+      "Bash(fi)",
+      "Bash(start chrome \"C:\\Users\\keeey\\Desktop\\HTML_CSS_Quiz\\level1\\flex\\problem1_improved.html\")",
+      "Bash(find:*)",
+      "Bash(start chrome \"C:\\Users\\keeey\\Desktop\\HTML_CSS_Quiz\\level1\\position\\problem1.html\")",
+      "Bash(start chrome \"C:\\Users\\keeey\\Desktop\\HTML_CSS_Quiz\\level2\\animation\\problem1.html\")",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

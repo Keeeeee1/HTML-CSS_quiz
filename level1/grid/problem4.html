@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題4: アイテムが重なってしまう - Grid</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+    <style>
+        .interactive-editor-section { margin: 2rem 0; }
+        .code-playground { border: 2px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: white; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+        .editor-container { border-bottom: 2px solid #2196F3; background: #1e1e1e; }
+        .editor-tabs { display: flex; background: #2d2d30; border-bottom: 1px solid #3e3e42; }
+        .tab-btn { padding: 12px 24px; background: transparent; border: none; cursor: pointer; font-size: 14px; font-weight: 500; color: #969696; transition: all 0.3s; position: relative; border-right: 1px solid #3e3e42; }
+        .tab-btn:last-child { border-right: none; }
+        .tab-btn:hover { background: #1e1e1e; color: #cccccc; }
+        .tab-btn.active { background: #1e1e1e; color: #fff; }
+        .tab-btn.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: #2196F3; }
+        .editor-panel { height: 250px; position: relative; background: #1e1e1e; }
+        .code-editor { width: 100%; height: 100%; padding: 1rem; font-family: 'Monaco', 'Menlo', 'Consolas', monospace; font-size: 14px; line-height: 1.6; border: none; resize: none; background: #1e1e1e; color: #d4d4d4; tab-size: 2; caret-color: #fff; }
+        .code-editor:focus { outline: none; background: #1a1a1a; }
+        .code-editor::placeholder { color: #666; }
+        .code-editor::selection { background: #264f78; color: #fff; }
+        .editor-content { display: none; }
+        .editor-content.active { display: block; }
+        .preview-container { height: 350px; position: relative; background: #f5f5f5; border-top: 1px solid #3e3e42; }
+        .preview-frame { width: 100%; height: 100%; border: none; background: white; }
+        .update-status { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 8px; background: rgba(76, 175, 80, 0.9); color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; opacity: 0; transition: opacity 0.3s; z-index: 10; pointer-events: none; }
+        .update-status.show { opacity: 1; }
+        .update-status::before { content: ''; width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .preview-label { position: absolute; top: 10px; left: 10px; background: #2196F3; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; z-index: 10; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#grid">Grid</a>
+            <span>&gt;</span>
+            <span>問題4</span>
+        </nav>
+        <h1>問題4: アイテムが重なってしまう</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p>グリッドアイテムを配置したら、複数のアイテムが同じ場所に重なってしまいました。何が原因でしょうか？</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="grid-container"&gt;
+  &lt;div class="item1"&gt;アイテム1&lt;/div&gt;
+  &lt;div class="item2"&gt;アイテム2&lt;/div&gt;
+  &lt;div class="item3"&gt;アイテム3&lt;/div&gt;
+  &lt;div class="item4"&gt;アイテム4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 100px);
+  gap: 10px;
+  background-color: #f0f0f0;
+  padding: 10px;
+}
+
+.item1 {
+  grid-column: 1 / 3;  /* 1列目から3列目まで */
+  grid-row: 1;
+  background-color: #FF6B6B;
+}
+
+.item2 {
+  grid-column: 2 / 4;  /* 2列目から4列目まで */
+  grid-row: 1;         /* item1と同じ行 */
+  background-color: #4CAF50;
+  opacity: 0.8;
+}
+
+.item3 {
+  grid-column: 1;
+  grid-row: 1 / 2;     /* 明示的に1行目から2行目 */
+  background-color: #2196F3;
+  opacity: 0.8;
+}
+
+.item4 {
+  grid-column: 3;
+  grid-row: 2;
+  background-color: #FFC107;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 100px); grid-template-rows: repeat(2, 100px); gap: 10px; background-color: #f0f0f0; padding: 10px; min-height: 250px;">
+                    <div style="grid-column: 1 / 3; grid-row: 1; background-color: #FF6B6B; padding: 10px; color: white;">アイテム1</div>
+                    <div style="grid-column: 2 / 4; grid-row: 1; background-color: #4CAF50; opacity: 0.8; padding: 10px; color: white;">アイテム2</div>
+                    <div style="grid-column: 1; grid-row: 1 / 2; background-color: #2196F3; opacity: 0.8; padding: 10px; color: white;">アイテム3</div>
+                    <div style="grid-column: 3; grid-row: 2; background-color: #FFC107; padding: 10px;">アイテム4</div>
+                </div>
+                <p class="demo-note">※ アイテム1、2、3が重なっています</p>
+            </div>
+        </section>
+
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSのグリッド配置を修正して、重なりを解消してみましょう。</p>
+            <div class="code-playground">
+                <div class="editor-container">
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+                    <div class="editor-panel">
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="grid-container">
+  <div class="item1">アイテム1</div>
+  <div class="item2">アイテム2</div>
+  <div class="item3">アイテム3</div>
+  <div class="item4">アイテム4</div>
+</div></textarea>
+                        </div>
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 100px);
+  gap: 10px;
+  background-color: #f0f0f0;
+  padding: 10px;
+}
+
+.item1 {
+  grid-column: 1 / 3;  /* 1列目から2列目までに修正 */
+  grid-row: 1;
+  background-color: #FF6B6B;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item2 {
+  grid-column: 3;  /* 3列目のみに修正 */
+  grid-row: 1;
+  background-color: #4CAF50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item3 {
+  grid-column: 1;
+  grid-row: 2;
+  background-color: #2196F3;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item4 {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  background-color: #FF9800;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p>グリッドラインの番号を確認してみましょう：</p>
+                    <ul>
+                        <li>3列のグリッドには<strong>4本の縦線</strong>があります（1〜4）</li>
+                        <li><code>grid-column: 1 / 3</code>は1列目から2列目まで（3の手前まで）</li>
+                        <li>複数のアイテムが同じセルを占有すると重なります</li>
+                    </ul>
+                    <p>グリッドラインの数え方と、終了位置の指定に注意が必要です。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>複数のアイテムが同じグリッドセルを占有するよう指定されているため、重なりが発生しています。</p>
+
+                    <div class="technical-explanation">
+                        <h4>グリッドラインの数え方</h4>
+                        <p>3列×2行のグリッドの場合：</p>
+                        <ul>
+                            <li><strong>縦線（列）</strong>：1, 2, 3, 4（4本）</li>
+                            <li><strong>横線（行）</strong>：1, 2, 3（3本）</li>
+                            <li><code>grid-column: 1 / 3</code> = 1列目から2列目まで</li>
+                            <li><code>grid-column: 2 / 4</code> = 2列目から3列目まで</li>
+                        </ul>
+                        <p>現在の配置では：</p>
+                        <ul>
+                            <li>item1: 1-2列目の1行目</li>
+                            <li>item2: 2-3列目の1行目（item1と重なる）</li>
+                            <li>item3: 1列目の1行目（item1と重なる）</li>
+                        </ul>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: 重ならないよう配置を調整</h4>
+                        <div class="code-container">
+                            <pre><code>.item1 {
+  <span class="highlight">grid-column: 1 / 3;</span>  /* 1-2列目 */
+  <span class="highlight">grid-row: 1;</span>        /* 1行目 */
+  background-color: #FF6B6B;
+}
+
+.item2 {
+  <span class="highlight">grid-column: 3;</span>     /* 3列目のみ */
+  <span class="highlight">grid-row: 1;</span>        /* 1行目 */
+  background-color: #4CAF50;
+}
+
+.item3 {
+  <span class="highlight">grid-column: 1 / 3;</span>  /* 1-2列目 */
+  <span class="highlight">grid-row: 2;</span>        /* 2行目 */
+  background-color: #2196F3;
+}
+
+.item4 {
+  <span class="highlight">grid-column: 3;</span>     /* 3列目 */
+  <span class="highlight">grid-row: 2;</span>        /* 2行目 */
+  background-color: #FFC107;
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="display: grid; grid-template-columns: repeat(3, 100px); grid-template-rows: repeat(2, 100px); gap: 10px; background-color: #f0f0f0; padding: 10px; min-height: 250px;">
+                                <div style="grid-column: 1 / 3; grid-row: 1; background-color: #FF6B6B; padding: 10px; color: white; display: flex; align-items: center; justify-content: center;">アイテム1</div>
+                                <div style="grid-column: 3; grid-row: 1; background-color: #4CAF50; padding: 10px; color: white; display: flex; align-items: center; justify-content: center;">アイテム2</div>
+                                <div style="grid-column: 1 / 3; grid-row: 2; background-color: #2196F3; padding: 10px; color: white; display: flex; align-items: center; justify-content: center;">アイテム3</div>
+                                <div style="grid-column: 3; grid-row: 2; background-color: #FFC107; padding: 10px; display: flex; align-items: center; justify-content: center;">アイテム4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: z-indexで重なり順を制御</h4>
+                        <div class="code-container">
+                            <pre><code>/* 重なることを前提に、表示順序を制御 */
+.item1 {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  background-color: #FF6B6B;
+  <span class="highlight">z-index: 1;</span>
+}
+
+.item2 {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  background-color: #4CAF50;
+  <span class="highlight">z-index: 2;</span>  /* item1の上に表示 */
+}
+
+.item3 {
+  grid-column: 1;
+  grid-row: 1;
+  background-color: #2196F3;
+  <span class="highlight">z-index: 3;</span>  /* 最前面に表示 */
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法3: spanキーワードを使用</h4>
+                        <div class="code-container">
+                            <pre><code>/* spanで占有セル数を指定 */
+.item1 {
+  grid-column: 1 / <span class="highlight">span 2</span>;  /* 1列目から2セル分 */
+  grid-row: 1;
+}
+
+.item2 {
+  grid-column: 3;  /* 3列目のみ */
+  grid-row: 1 / <span class="highlight">span 2</span>;  /* 1行目から2セル分（縦に伸びる） */
+}
+
+.item3 {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.item4 {
+  grid-column: 2;
+  grid-row: 2;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>グリッド配置の記法</h3>
+                    <div class="code-container">
+                        <pre><code>/* 様々な指定方法 */
+
+/* 開始/終了ライン */
+grid-column: 1 / 3;      /* 1から3の手前まで */
+grid-row: 2 / 4;         /* 2から4の手前まで */
+
+/* spanキーワード */
+grid-column: 1 / span 2;  /* 1から2セル分 */
+grid-row: span 2;        /* 自動配置から2セル分 */
+
+/* 単一セル */
+grid-column: 2;          /* 2列目のみ */
+grid-row: 3;            /* 3行目のみ */
+
+/* 負の値（末尾から） */
+grid-column: -1;        /* 最後の列 */
+grid-column: 1 / -1;    /* 最初から最後まで */
+
+/* ショートハンド */
+grid-area: 1 / 1 / 3 / 3;  /* row-start / col-start / row-end / col-end */</code></pre>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li>グリッドラインは<strong>セルの間の線</strong>を数える（n列なら n+1本の線）</li>
+                            <li>終了位置は「その手前まで」という意味</li>
+                            <li><code>span</code>キーワードでセル数を直接指定できる</li>
+                            <li>重なりを避けるには配置を慎重に計画</li>
+                            <li>意図的な重なりには<code>z-index</code>で順序制御</li>
+                            <li>ブラウザの開発ツールでグリッド線を可視化すると便利</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem3.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem5.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        let updateTimeout; let currentTab = 'html';
+        window.addEventListener('DOMContentLoaded', function() { updatePreview(); setupEventListeners(); });
+        function switchTab(tabName) { currentTab = tabName; document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.toggle('active', btn.dataset.tab === tabName); }); document.querySelectorAll('.editor-content').forEach(panel => { panel.classList.remove('active'); }); document.getElementById(`${tabName}-panel`).classList.add('active'); updatePreview(); }
+        function updatePreview() { const htmlCode = document.getElementById('html-editor').value; const cssCode = document.getElementById('css-editor').value; const preview = document.getElementById('preview-frame'); const status = document.getElementById('update-status'); status.classList.add('show'); const fullHTML = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>* { box-sizing: border-box; } body { margin: 0; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: white; } ${cssCode}</style></head><body>${htmlCode}</body></html>`; preview.srcdoc = fullHTML; setTimeout(() => { status.classList.remove('show'); }, 500); }
+        function scheduleUpdate() { clearTimeout(updateTimeout); updateTimeout = setTimeout(updatePreview, 300); }
+        function setupEventListeners() { const htmlEditor = document.getElementById('html-editor'); const cssEditor = document.getElementById('css-editor'); htmlEditor.addEventListener('input', scheduleUpdate); cssEditor.addEventListener('input', scheduleUpdate); const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';']; htmlEditor.addEventListener('keyup', function(e) { if (quickUpdateKeys.includes(e.key)) { clearTimeout(updateTimeout); updateTimeout = setTimeout(updatePreview, 100); } }); cssEditor.addEventListener('keyup', function(e) { if (quickUpdateKeys.includes(e.key)) { clearTimeout(updateTimeout); updateTimeout = setTimeout(updatePreview, 100); } }); htmlEditor.addEventListener('paste', () => { setTimeout(updatePreview, 50); }); cssEditor.addEventListener('paste', () => { setTimeout(updatePreview, 50); }); }
+    </script>
+</body>
+</html>

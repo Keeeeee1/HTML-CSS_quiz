@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題4: stickyが動作しない - Position</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#position">Position</a>
+            <span>&gt;</span>
+            <span>問題4</span>
+        </nav>
+        <h1>問題4: stickyが動作しない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>position: sticky</code>を設定したのに、スクロール時に要素が固定されません。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="wrapper"&gt;
+  &lt;div class="sidebar"&gt;
+    &lt;h3 class="sticky-header"&gt;目次&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;セクション1&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;セクション2&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;セクション3&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class="content"&gt;
+    &lt;p&gt;長いコンテンツ...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.wrapper {
+  display: flex;
+  gap: 20px;
+  height: 400px;
+  overflow: auto;  /* スクロール可能 */
+}
+
+.sidebar {
+  width: 200px;
+  overflow: hidden;  /* 問題の原因 */
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: #2196F3;
+  color: white;
+  padding: 10px;
+  margin: 0;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="display: flex; gap: 20px; height: 250px; overflow: auto; border: 2px solid #ddd; background-color: #f5f5f5;">
+                    <div style="width: 200px; overflow: hidden; background-color: white;">
+                        <h3 style="position: sticky; top: 0; background-color: #2196F3; color: white; padding: 10px; margin: 0;">目次</h3>
+                        <ul style="padding: 20px; margin: 0;">
+                            <li><a href="#">セクション1</a></li>
+                            <li><a href="#">セクション2</a></li>
+                            <li><a href="#">セクション3</a></li>
+                            <li><a href="#">セクション4</a></li>
+                            <li><a href="#">セクション5</a></li>
+                            <li><a href="#">セクション6</a></li>
+                            <li><a href="#">セクション7</a></li>
+                            <li><a href="#">セクション8</a></li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; padding: 20px; background-color: white;">
+                        <p>長いコンテンツがここに入ります。</p>
+                        <p>スクロールしても「目次」ヘッダーが固定されません。</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                        <p>さらに長いコンテンツ...</p>
+                    </div>
+                </div>
+                <p class="demo-note">※ スクロールしても「目次」が固定されません</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>.sidebar</code> の <code>overflow: hidden;</code> を削除して、stickyが効くようにしてみましょう。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="wrapper">
+  <div class="sidebar">
+    <h3 class="sticky-header">目次</h3>
+    <ul>
+      <li><a href="#">セクション1</a></li>
+      <li><a href="#">セクション2</a></li>
+      <li><a href="#">セクション3</a></li>
+      <li><a href="#">セクション4</a></li>
+      <li><a href="#">セクション5</a></li>
+      <li><a href="#">セクション6</a></li>
+      <li><a href="#">セクション7</a></li>
+      <li><a href="#">セクション8</a></li>
+    </ul>
+  </div>
+  <div class="content">
+    <p>長いコンテンツがここに入ります。</p>
+    <p>スクロールしても「目次」ヘッダーが固定されません。</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+    <p>さらに長いコンテンツ...</p>
+  </div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.wrapper {
+  display: flex;
+  gap: 20px;
+  height: 400px;
+  overflow: auto;  /* スクロール可能 */
+  background-color: #f5f5f5;
+}
+
+.sidebar {
+  width: 200px;
+  overflow: hidden;  /* 問題の原因 */
+  background-color: white;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: #2196F3;
+  color: white;
+  padding: 10px;
+  margin: 0;
+}
+
+.sidebar ul {
+  padding: 20px;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #333;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background-color: white;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>position: sticky</code>は親要素の<strong>オーバーフロー設定</strong>に影響されます。</p>
+                    <p>親要素に<code>overflow: hidden</code>、<code>overflow: auto</code>、<code>overflow: scroll</code>が設定されていると、stickyが正しく動作しないことがあります。</p>
+                    <p>スティッキー要素の親要素のCSSを確認してみましょう。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>サイドバー（.sidebar）に<code>overflow: hidden</code>が設定されているため、stickyが正しく動作していません。stickyは親要素のスクロールコンテナ内でのみ動作し、overflowが設定された親要素によって制限されます。</p>
+
+                    <div class="technical-explanation">
+                        <h4>position: stickyが動作しない主な原因</h4>
+                        <ol>
+                            <li><strong>親要素のoverflow</strong>：hidden/auto/scrollが設定されている</li>
+                            <li><strong>高さの指定なし</strong>：親要素に明確な高さがない</li>
+                            <li><strong>top/bottom等の未指定</strong>：固定位置が指定されていない</li>
+                            <li><strong>親要素の高さ不足</strong>：スティッキー要素が親要素いっぱいに広がっている</li>
+                        </ol>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: 親要素のoverflowを削除</h4>
+                        <div class="code-container">
+                            <pre><code>.wrapper {
+  display: flex;
+  gap: 20px;
+  height: 400px;
+  overflow: auto;
+}
+
+.sidebar {
+  width: 200px;
+  <span class="highlight">/* overflow: hidden; を削除 */</span>
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: #2196F3;
+  color: white;
+  padding: 10px;
+  margin: 0;
+  <span class="highlight">z-index: 10;</span>  /* 追加：他の要素の上に表示 */
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="display: flex; gap: 20px; height: 250px; overflow: auto; border: 2px solid #ddd; background-color: #f5f5f5;">
+                                <div style="width: 200px; background-color: white;">
+                                    <h3 style="position: sticky; top: 0; background-color: #2196F3; color: white; padding: 10px; margin: 0; z-index: 10;">目次</h3>
+                                    <ul style="padding: 20px; margin: 0;">
+                                        <li><a href="#">セクション1</a></li>
+                                        <li><a href="#">セクション2</a></li>
+                                        <li><a href="#">セクション3</a></li>
+                                        <li><a href="#">セクション4</a></li>
+                                        <li><a href="#">セクション5</a></li>
+                                        <li><a href="#">セクション6</a></li>
+                                        <li><a href="#">セクション7</a></li>
+                                        <li><a href="#">セクション8</a></li>
+                                    </ul>
+                                </div>
+                                <div style="flex: 1; padding: 20px; background-color: white;">
+                                    <p>長いコンテンツがここに入ります。</p>
+                                    <p>スクロールすると「目次」ヘッダーが固定されます！</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                    <p>さらに長いコンテンツ...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: 必要な場合はoverflow: visibleを明示</h4>
+                        <div class="code-container">
+                            <pre><code>.sidebar {
+  width: 200px;
+  <span class="highlight">overflow: visible;</span>  /* 明示的に指定 */
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>position: stickyの正しい使い方</h3>
+                    <div class="code-container">
+                        <pre><code>/* ✅ 基本的な使用例 */
+.sticky-element {
+  position: sticky;
+  top: 0;  /* 必須：固定位置の指定 */
+  z-index: 10;  /* 推奨：重なり順序 */
+}
+
+/* ✅ テーブルヘッダーの固定 */
+thead th {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
+
+/* ✅ サイドバーの固定 */
+.sidebar-nav {
+  position: sticky;
+  top: 20px;  /* 上部に余白を持たせる */
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;  /* 内部スクロール */
+}
+
+/* ❌ 動作しない例 */
+.parent {
+  overflow: hidden;  /* これがあるとstickyが効かない */
+}
+.child {
+  position: sticky;
+  top: 0;
+}</code></pre>
+                    </div>
+
+                    <h3>stickyのデバッグチェックリスト</h3>
+                    <div class="technical-explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>確認項目</th>
+                                    <th>問題</th>
+                                    <th>解決策</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>親要素のoverflow</td>
+                                    <td>hidden/auto/scroll</td>
+                                    <td>削除またはvisibleに変更</td>
+                                </tr>
+                                <tr>
+                                    <td>位置の指定</td>
+                                    <td>top/bottom/left/right未指定</td>
+                                    <td>少なくとも1つ指定</td>
+                                </tr>
+                                <tr>
+                                    <td>親要素の高さ</td>
+                                    <td>子要素と同じ高さ</td>
+                                    <td>親要素に十分な高さを確保</td>
+                                </tr>
+                                <tr>
+                                    <td>祖先要素のoverflow</td>
+                                    <td>どこかにoverflow設定</td>
+                                    <td>全祖先要素を確認</td>
+                                </tr>
+                                <tr>
+                                    <td>ブラウザサポート</td>
+                                    <td>古いブラウザ</td>
+                                    <td>ポリフィルまたは代替手段</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li>親要素の<code>overflow</code>設定を必ず確認</li>
+                            <li><code>top</code>、<code>bottom</code>などの位置指定は必須</li>
+                            <li>DevToolsで祖先要素のoverflowを順番に確認</li>
+                            <li>stickyはfixedと違い、親要素のスペースを占有する</li>
+                            <li>スクロールコンテナの範囲内でのみ動作</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem3.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem5.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // 初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>

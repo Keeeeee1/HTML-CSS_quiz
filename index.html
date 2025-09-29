@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML/CSS レイアウト問題集</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header>
+        <h1>HTML/CSS レイアウト問題集</h1>
+        <p class="subtitle">初心者〜中級者向け つまずきポイント徹底解説</p>
+    </header>
+
+    <main>
+        <div class="level-tabs">
+            <button class="level-tab active" data-level="1">レベル1: 初級編</button>
+            <button class="level-tab" data-level="2">レベル2: 中級編</button>
+        </div>
+
+        <div class="level-content">
+            <div id="level1" class="level-panel active">
+                <h2>レベル1: 初級編</h2>
+                <p class="level-description">HTML/CSSの基本的な概念でつまずきやすいポイントを学習します</p>
+
+                <div class="category-grid">
+                    <a href="level1/index.html#flex" class="category-card flex">
+                        <h3>Flexbox</h3>
+                        <p>要素の配置とalign-items、justify-contentの使い方</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#grid" class="category-card grid">
+                        <h3>Grid</h3>
+                        <p>グリッドレイアウトの基本と配置の仕組み</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#position" class="category-card position">
+                        <h3>Position</h3>
+                        <p>relative、absolute、fixedの違いと使い方</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#display" class="category-card display">
+                        <h3>Display</h3>
+                        <p>block、inline、inline-blockの特性</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#margin" class="category-card margin">
+                        <h3>Margin</h3>
+                        <p>マージンの相殺と中央寄せのテクニック</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#padding" class="category-card padding">
+                        <h3>Padding</h3>
+                        <p>パディングとボックスモデルの関係</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#width-height" class="category-card width-height">
+                        <h3>Width/Height</h3>
+                        <p>幅と高さの指定、%とvw/vhの違い</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#text-font" class="category-card text-font">
+                        <h3>Text/Font</h3>
+                        <p>テキスト配置とフォントサイズの単位</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#z-index" class="category-card z-index">
+                        <h3>Z-index</h3>
+                        <p>重なり順序とスタッキングコンテキスト</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level1/index.html#background" class="category-card background">
+                        <h3>Background</h3>
+                        <p>背景画像のサイズと配置の制御</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="level2" class="level-panel">
+                <h2>レベル2: 中級編</h2>
+                <p class="level-description">より実践的な問題と複雑なレイアウトパターンを学習します</p>
+
+                <div class="category-grid">
+                    <a href="level2/index.html#flex" class="category-card flex">
+                        <h3>Flexbox 応用</h3>
+                        <p>複雑なレイアウトとレスポンシブ対応</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#grid" class="category-card grid">
+                        <h3>Grid 応用</h3>
+                        <p>複雑なグリッドレイアウトとエリア定義</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#position" class="category-card position">
+                        <h3>Position 応用</h3>
+                        <p>stickyポジションと複雑な配置パターン</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#display" class="category-card display">
+                        <h3>Display 応用</h3>
+                        <p>flexとgridの組み合わせ、display: contents</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#margin" class="category-card margin">
+                        <h3>Margin 応用</h3>
+                        <p>負のマージンと高度なレイアウトテクニック</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#padding" class="category-card padding">
+                        <h3>Padding 応用</h3>
+                        <p>アスペクト比の維持とレスポンシブパディング</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#width-height" class="category-card width-height">
+                        <h3>Width/Height 応用</h3>
+                        <p>min/max制約とcalc()関数の活用</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#text-font" class="category-card text-font">
+                        <h3>Text/Font 応用</h3>
+                        <p>可変フォント、clamp()、テキストオーバーフロー</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#z-index" class="category-card z-index">
+                        <h3>Z-index 応用</h3>
+                        <p>複雑なスタッキングコンテキストの管理</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+
+                    <a href="level2/index.html#background" class="category-card background">
+                        <h3>Background 応用</h3>
+                        <p>複数背景、グラデーション、ブレンドモード</p>
+                        <span class="problem-count">5問</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

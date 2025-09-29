@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題1: absoluteが効かない - Position</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#position">Position</a>
+            <span>&gt;</span>
+            <span>問題1</span>
+        </nav>
+        <h1>問題1: absoluteが効かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>position: absolute</code>と<code>top: 0; right: 0;</code>を指定したのに、要素が親要素の右上ではなく、ページの右上に配置されてしまいます。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;h2&gt;カードタイトル&lt;/h2&gt;
+  &lt;span class="badge"&gt;New&lt;/span&gt;
+  &lt;p&gt;カードの内容がここに入ります。&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.container {
+  /* position指定なし */
+  width: 300px;
+  padding: 20px;
+  background-color: #f0f0f0;
+  border: 2px solid #ddd;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #FF5722;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="position: relative; min-height: 200px;">
+                    <div style="width: 300px; padding: 20px; background-color: #f0f0f0; border: 2px solid #ddd; margin: 0 auto;">
+                        <h2 style="margin: 0 0 10px 0;">カードタイトル</h2>
+                        <span style="position: absolute; top: 20px; right: 20px; background-color: #FF5722; color: white; padding: 5px 10px; border-radius: 3px;">New</span>
+                        <p style="margin: 0;">カードの内容がここに入ります。</p>
+                    </div>
+                </div>
+                <p class="demo-note">※ バッジがページの右上に飛んでしまいます（実際の挙動を想定）</p>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">&lt;div class="container"&gt;
+  &lt;h2&gt;カードタイトル&lt;/h2&gt;
+  &lt;span class="badge"&gt;New&lt;/span&gt;
+  &lt;p&gt;カードの内容がここに入ります。&lt;/p&gt;
+&lt;/div&gt;</textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">.container {
+  /* position: relative; を追加してみよう！ */
+  width: 300px;
+  padding: 20px;
+  background-color: #f0f0f0;
+  border: 2px solid #ddd;
+  margin: 20px auto;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #FF5722;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>position: absolute</code>の要素は、<strong>最も近い位置指定された祖先要素</strong>を基準に配置されます。</p>
+                    <p>位置指定された要素とは、<code>position</code>が<code>static</code>以外の値を持つ要素です。</p>
+                    <p>親要素に適切な<code>position</code>値が設定されているか確認しましょう。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>親要素（.container）に<code>position</code>指定がないため、<code>position: absolute</code>の要素は、位置指定された祖先要素を探し続け、最終的にビューポート（ページ全体）を基準にしてしまいます。</p>
+
+                    <div class="technical-explanation">
+                        <h4>absoluteの基準要素の探索</h4>
+                        <ol>
+                            <li>直接の親要素を確認</li>
+                            <li>positionがstatic（デフォルト）なら、その親要素を確認</li>
+                            <li>この探索を繰り返し、position指定された要素を探す</li>
+                            <li>見つからない場合は、ビューポートが基準になる</li>
+                        </ol>
+                        <p><strong>位置指定された要素</strong>：position が relative / absolute / fixed / sticky のいずれか</p>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>親要素にposition: relativeを追加</h4>
+                        <div class="code-container">
+                            <pre><code>.container {
+  <span class="highlight">position: relative;</span>  /* 追加 */
+  width: 300px;
+  padding: 20px;
+  background-color: #f0f0f0;
+  border: 2px solid #ddd;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #FF5722;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 3px;
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="position: relative; width: 300px; padding: 20px; background-color: #f0f0f0; border: 2px solid #ddd; margin: 0 auto; min-height: 100px;">
+                                <h2 style="margin: 0 0 10px 0;">カードタイトル</h2>
+                                <span style="position: absolute; top: 0; right: 0; background-color: #FF5722; color: white; padding: 5px 10px; border-radius: 3px;">New</span>
+                                <p style="margin: 0;">カードの内容がここに入ります。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>positionの値と特性</h3>
+                    <div class="technical-explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>値</th>
+                                    <th>特性</th>
+                                    <th>基準</th>
+                                    <th>使用場面</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>static</code></td>
+                                    <td>デフォルト値</td>
+                                    <td>通常フロー</td>
+                                    <td>位置調整不要な要素</td>
+                                </tr>
+                                <tr>
+                                    <td><code>relative</code></td>
+                                    <td>相対配置</td>
+                                    <td>元の位置</td>
+                                    <td>微調整、子要素の基準</td>
+                                </tr>
+                                <tr>
+                                    <td><code>absolute</code></td>
+                                    <td>絶対配置</td>
+                                    <td>位置指定された親</td>
+                                    <td>オーバーレイ、バッジ</td>
+                                </tr>
+                                <tr>
+                                    <td><code>fixed</code></td>
+                                    <td>固定配置</td>
+                                    <td>ビューポート</td>
+                                    <td>固定ヘッダー、FAB</td>
+                                </tr>
+                                <tr>
+                                    <td><code>sticky</code></td>
+                                    <td>粘着配置</td>
+                                    <td>スクロールコンテナ</td>
+                                    <td>追従ヘッダー</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>よくある配置パターン</h3>
+                    <div class="code-container">
+                        <pre><code>/* カード内のバッジ */
+.card {
+  position: relative;
+}
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* 中央配置（古典的方法） */
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* コーナー配置 */
+.top-left { top: 0; left: 0; }
+.top-right { top: 0; right: 0; }
+.bottom-left { bottom: 0; left: 0; }
+.bottom-right { bottom: 0; right: 0; }</code></pre>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li><code>position: absolute</code>は位置指定された親要素が必要</li>
+                            <li>親に<code>position: relative</code>を付けるのが最も一般的</li>
+                            <li><code>relative</code>は元の位置を保持するため、レイアウトへの影響が少ない</li>
+                            <li>複数の階層がある場合、最も近い位置指定された要素が基準</li>
+                            <li>基準要素が見つからない場合はビューポートが基準</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="../index.html#position" class="nav-link prev">問題一覧へ</a>
+            <a href="problem2.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script src="../../js/interactive-editor.js"></script>
+</body>
+</html>

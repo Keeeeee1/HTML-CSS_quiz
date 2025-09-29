@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題1: メディアクエリが効かない - レスポンシブ</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル2</a>
+            <span>&gt;</span>
+            <a href="../index.html#responsive">レスポンシブ</a>
+            <span>&gt;</span>
+            <span>問題1</span>
+        </nav>
+        <h1>問題1: メディアクエリが効かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p>メディアクエリを設定したのに、画面幅を変えてもスタイルが切り替わりません。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;!-- viewportの設定なし --&gt;
+  &lt;title&gt;レスポンシブページ&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;レスポンシブテスト&lt;/h1&gt;
+    &lt;p&gt;画面サイズに応じて色が変わるはずです&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.container {
+  background-color: #4CAF50;
+  padding: 20px;
+  color: white;
+}
+
+/* モバイル用スタイル */
+@media screen and (max-width: 768px) {
+  .container {
+    background-color: #2196F3;  /* 青に変わるはず */
+  }
+}
+
+/* デスクトップ用スタイル */
+@media screen and (min-width: 1024px) {
+  .container {
+    background-color: #FF9800;  /* オレンジに変わるはず */
+  }
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <p class="demo-note">※ 実際のブラウザでは画面幅を変えても色が変わりません</p>
+                <div style="background-color: #4CAF50; padding: 20px; color: white; margin: 20px 0;">
+                    <h2 style="margin: 0;">レスポンシブテスト</h2>
+                    <p>画面サイズに応じて色が変わるはずです</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。</p>
+
+            <div class="code-playground">
+                <!-- 上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false"><!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewportの設定を追加してみよう -->
+  <title>レスポンシブページ</title>
+</head>
+<body>
+  <div class="container">
+    <h1>レスポンシブテスト</h1>
+    <p>画面サイズに応じて色が変わるはずです</p>
+  </div>
+</body>
+</html></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">.container {
+  background-color: #4CAF50;
+  padding: 20px;
+  color: white;
+}
+
+/* モバイル用スタイル */
+@media screen and (max-width: 768px) {
+  .container {
+    background-color: #2196F3;  /* 青に変わるはず */
+  }
+}
+
+/* デスクトップ用スタイル */
+@media screen and (min-width: 1024px) {
+  .container {
+    background-color: #FF9800;  /* オレンジに変わるはず */
+  }
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p>メディアクエリが動作するためには、ブラウザが<strong>デバイスの画面幅</strong>を正しく認識する必要があります。</p>
+                    <p>HTMLの<code>&lt;head&gt;</code>タグ内に重要な設定が抜けていないか確認しましょう。</p>
+                    <p>特に<strong>モバイルデバイス</strong>での表示に関わる設定です。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p><code>&lt;meta name="viewport"&gt;</code>タグが設定されていないため、モバイルブラウザがデスクトップ版のビューポートを使用し、メディアクエリが正しく動作しません。</p>
+
+                    <div class="technical-explanation">
+                        <h4>viewportとは</h4>
+                        <ul>
+                            <li>ブラウザがWebページを表示する際の仮想的な表示領域</li>
+                            <li>モバイルデバイスでは、デフォルトで980px程度の幅で表示</li>
+                            <li>viewport設定により、実際のデバイス幅に合わせて表示</li>
+                        </ul>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>viewportメタタグを追加</h4>
+                        <div class="code-container">
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  <span class="highlight">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span>
+  &lt;title&gt;レスポンシブページ&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;レスポンシブテスト&lt;/h1&gt;
+    &lt;p&gt;画面サイズに応じて色が変わるはずです&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>viewportの各設定値</h3>
+                    <div class="technical-explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>属性</th>
+                                    <th>説明</th>
+                                    <th>推奨値</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>width</code></td>
+                                    <td>ビューポートの幅</td>
+                                    <td>device-width</td>
+                                </tr>
+                                <tr>
+                                    <td><code>initial-scale</code></td>
+                                    <td>初期ズーム倍率</td>
+                                    <td>1.0</td>
+                                </tr>
+                                <tr>
+                                    <td><code>maximum-scale</code></td>
+                                    <td>最大ズーム倍率</td>
+                                    <td>5.0（または指定なし）</td>
+                                </tr>
+                                <tr>
+                                    <td><code>minimum-scale</code></td>
+                                    <td>最小ズーム倍率</td>
+                                    <td>1.0（または指定なし）</td>
+                                </tr>
+                                <tr>
+                                    <td><code>user-scalable</code></td>
+                                    <td>ズーム可否</td>
+                                    <td>yes（アクセシビリティ重要）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>よく使うviewport設定パターン</h3>
+                    <div class="code-container">
+                        <pre><code>/* 基本設定（推奨） */
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+/* ズーム禁止（非推奨：アクセシビリティ問題） */
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"&gt;
+
+/* 最大・最小ズーム設定 */
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0"&gt;
+
+/* 固定幅（レスポンシブでない場合） */
+&lt;meta name="viewport" content="width=1024"&gt;</code></pre>
+                    </div>
+
+                    <h3>メディアクエリのベストプラクティス</h3>
+                    <div class="code-container">
+                        <pre><code>/* モバイルファースト */
+.container {
+  /* モバイルのデフォルトスタイル */
+  background-color: #2196F3;
+}
+
+/* タブレット以上 */
+@media screen and (min-width: 768px) {
+  .container {
+    background-color: #4CAF50;
+  }
+}
+
+/* デスクトップ以上 */
+@media screen and (min-width: 1024px) {
+  .container {
+    background-color: #FF9800;
+  }
+}
+
+/* 一般的なブレイクポイント */
+/* スマホ: 320px - 767px */
+/* タブレット: 768px - 1023px */
+/* デスクトップ: 1024px - 1439px */
+/* 大画面: 1440px以上 */</code></pre>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li>レスポンシブデザインには<code>viewport</code>メタタグが必須</li>
+                            <li><code>width=device-width</code>で実際のデバイス幅を使用</li>
+                            <li>ユーザビリティのため、ズームは禁止しない</li>
+                            <li>モバイルファーストで設計すると効率的</li>
+                            <li>メディアクエリは複数組み合わせて使用可能</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="../index.html#responsive" class="nav-link prev">問題一覧へ</a>
+            <a href="problem2.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+// インタラクティブエディタのJavaScript
+
+// グローバル変数
+let updateTimeout;
+let currentTab = 'html';
+
+// 初期化：ページ読み込み時にプレビューを表示
+window.addEventListener('DOMContentLoaded', function() {
+    updatePreview();
+    setupEventListeners();
+});
+
+// タブ切り替え関数
+function switchTab(tabName) {
+    currentTab = tabName;
+
+    // タブボタンのアクティブ状態を更新
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+
+    // エディタパネルの表示切り替え
+    document.querySelectorAll('.editor-content').forEach(panel => {
+        panel.classList.remove('active');
+    });
+
+    const targetPanel = document.getElementById(`${tabName}-panel`);
+    if (targetPanel) {
+        targetPanel.classList.add('active');
+    }
+
+    // タブ切り替え時もプレビューを更新
+    updatePreview();
+}
+
+// プレビュー更新関数（srcdoc使用）
+function updatePreview() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+    const preview = document.getElementById('preview-frame');
+    const status = document.getElementById('update-status');
+
+    // エディタが存在しない場合は終了
+    if (!htmlEditor || !cssEditor || !preview) return;
+
+    const htmlCode = htmlEditor.value;
+    const cssCode = cssEditor.value;
+
+    // 更新インジケータを表示
+    if (status) {
+        status.classList.add('show');
+    }
+
+    // HTMLとCSSを合成
+    const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+    // srcdoc属性で即座に更新
+    preview.srcdoc = fullHTML;
+
+    // 更新インジケータを500ms後に非表示
+    if (status) {
+        setTimeout(() => {
+            status.classList.remove('show');
+        }, 500);
+    }
+}
+
+// リアルタイム更新のスケジューリング（デバウンス付き）
+function scheduleUpdate() {
+    clearTimeout(updateTimeout);
+    updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+}
+
+// イベントリスナーの設定
+function setupEventListeners() {
+    const htmlEditor = document.getElementById('html-editor');
+    const cssEditor = document.getElementById('css-editor');
+
+    if (!htmlEditor || !cssEditor) return;
+
+    // inputイベントでリアルタイム更新
+    htmlEditor.addEventListener('input', scheduleUpdate);
+    cssEditor.addEventListener('input', scheduleUpdate);
+
+    // 特定のキー（Enter、Space、Delete等）では即座に更新
+    const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+    htmlEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    cssEditor.addEventListener('keyup', function(e) {
+        if (quickUpdateKeys.includes(e.key)) {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 100);
+        }
+    });
+
+    // ペースト時は即座に更新
+    htmlEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    cssEditor.addEventListener('paste', () => {
+        setTimeout(updatePreview, 50);
+    });
+
+    // タブボタンのイベントリスナー
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            switchTab(this.dataset.tab);
+        });
+    });
+}
+    </script>
+</body>
+</html>

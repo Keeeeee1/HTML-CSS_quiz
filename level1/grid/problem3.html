@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題3: グリッドの隙間が開かない - Grid</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+    <style>
+        /* インラインコードエディタのスタイル */
+        .interactive-editor-section {
+            margin: 2rem 0;
+        }
+
+        .code-playground {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ★上部のエディタエリア */
+        .editor-container {
+            border-bottom: 2px solid #2196F3;  /* ★青いボーダー */
+            background: #1e1e1e;  /* ★ダーク背景 */
+        }
+
+        /* ★タブボタンのスタイル */
+        .editor-tabs {
+            display: flex;
+            background: #2d2d30;  /* ★ダークグレー */
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #969696;  /* ★グレーの文字 */
+            transition: all 0.3s;
+            position: relative;
+            border-right: 1px solid #3e3e42;
+        }
+
+        .tab-btn:last-child {
+            border-right: none;
+        }
+
+        .tab-btn:hover {
+            background: #1e1e1e;  /* ★ホバー時は少し暗く */
+            color: #cccccc;
+        }
+
+        .tab-btn.active {
+            background: #1e1e1e;  /* ★エディタと同じ背景色 */
+            color: #fff;  /* ★白文字 */
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #2196F3;
+        }
+
+        /* ★エディタパネル */
+        .editor-panel {
+            height: 250px;
+            position: relative;
+            background: #1e1e1e;  /* ★ダーク背景 */
+        }
+
+        .code-editor {
+            width: 100%;
+            height: 100%;
+            padding: 1rem;
+            font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border: none;
+            resize: none;
+            background: #1e1e1e;  /* ★ダークグレーの背景 */
+            color: #d4d4d4;       /* ★明るいグレーの文字 */
+            tab-size: 2;
+            caret-color: #fff;    /* ★カーソルを白に */
+        }
+
+        .code-editor:focus {
+            outline: none;
+            background: #1a1a1a;  /* ★フォーカス時は少し暗く */
+        }
+
+        /* ★プレースホルダーの色も調整 */
+        .code-editor::placeholder {
+            color: #666;
+        }
+
+        /* ★選択テキストの背景色 */
+        .code-editor::selection {
+            background: #264f78;
+            color: #fff;
+        }
+
+        /* ★各エディタのdisplay管理 */
+        .editor-content {
+            display: none;
+        }
+
+        .editor-content.active {
+            display: block;
+        }
+
+        /* ★下部の結果プレビュー（常時表示） */
+        .preview-container {
+            height: 350px;
+            position: relative;
+            background: #f5f5f5;
+            border-top: 1px solid #3e3e42;  /* ★ダークグレーのボーダー */
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* ★リアルタイム更新インジケータ */
+        .update-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .update-status.show {
+            opacity: 1;
+        }
+
+        .update-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ★プレビューラベル */
+        .preview-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #2196F3;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#grid">Grid</a>
+            <span>&gt;</span>
+            <span>問題3</span>
+        </nav>
+        <h1>問題3: グリッドの隙間が開かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p><code>grid-gap</code>を指定したのに、グリッドアイテム間に隙間ができません。さらに、アイテムにmarginを指定すると予期しない余白ができます。</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="grid"&gt;
+  &lt;div class="box"&gt;1&lt;/div&gt;
+  &lt;div class="box"&gt;2&lt;/div&gt;
+  &lt;div class="box"&gt;3&lt;/div&gt;
+  &lt;div class="box"&gt;4&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.grid {
+  display: inline-grid;  /* inline-gridに注目 */
+  grid-template-columns: 100px 100px;
+  grid-gap: 20px;  /* 古い書き方 */
+  background-color: #f0f0f0;
+}
+
+.box {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  margin: 10px;  /* marginも設定 */
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div class="column-layout" style="min-height: 250px;">
+                    <div style="display: inline-grid; grid-template-columns: 100px 100px; grid-gap: 20px; background-color: #f0f0f0;">
+                        <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center; margin: 10px;">1</div>
+                        <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center; margin: 10px;">2</div>
+                        <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center; margin: 10px;">3</div>
+                        <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center; margin: 10px;">4</div>
+                    </div>
+                </div>
+                <p class="demo-note">※ 隙間が均等でなく、レイアウトが崩れています</p>
+            </div>
+        </section>
+
+        <!-- ★改良版インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>margin</code> を削除して、<code>gap</code> の効果を確認してみましょう。</p>
+
+            <div class="code-playground">
+                <!-- ★上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="grid">
+  <div class="box">1</div>
+  <div class="box">2</div>
+  <div class="box">3</div>
+  <div class="box">4</div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.grid {
+  display: grid;  /* grid ↔ inline-grid で変更してみよう */
+  grid-template-columns: 100px 100px;
+  gap: 20px;  /* 新しい書き方 */
+  background-color: #f0f0f0;
+  padding: 10px;
+}
+
+.box {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  margin: 10px;  /* ← この行を削除してみよう */
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p>グリッドレイアウトには2つの問題があります：</p>
+                    <ol>
+                        <li><code>grid-gap</code>は古い書き方で、新しい<code>gap</code>プロパティが推奨</li>
+                        <li>グリッドアイテムの<code>margin</code>は<code>gap</code>と併用すると二重の間隔になる</li>
+                    </ol>
+                    <p>また、<code>display: inline-grid</code>と<code>display: grid</code>の違いも確認しましょう。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p>複数の問題が重なっています：</p>
+                    <ol>
+                        <li><code>grid-gap</code>と<code>margin</code>の併用による二重の間隔</li>
+                        <li><code>inline-grid</code>による予期しない挙動</li>
+                        <li>古いプロパティ名の使用</li>
+                    </ol>
+
+                    <div class="technical-explanation">
+                        <h4>gap と margin の違い</h4>
+                        <ul>
+                            <li><strong>gap（旧grid-gap）</strong>：グリッドアイテム間の間隔のみ</li>
+                            <li><strong>margin</strong>：要素の外側全方向の余白</li>
+                            <li>両方使うと、gap + margin×2 の間隔ができる</li>
+                            <li><code>inline-grid</code>は行内要素として振る舞うため、幅が内容に合わせて収縮</li>
+                        </ul>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: marginを削除してgapのみ使用</h4>
+                        <div class="code-container">
+                            <pre><code>.grid {
+  <span class="highlight">display: grid;</span>  /* inline-gridからgridに変更 */
+  grid-template-columns: 100px 100px;
+  <span class="highlight">gap: 20px;</span>  /* 新しい書き方 */
+  background-color: #f0f0f0;
+  padding: 10px;  /* コンテナの内側余白 */
+}
+
+.box {
+  background-color: #9C27B0;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  <span class="highlight">/* margin: 10px; を削除 */</span>
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="display: grid; grid-template-columns: 100px 100px; gap: 20px; background-color: #f0f0f0; padding: 10px; width: fit-content; min-height: 200px;">
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">1</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">2</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">3</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: row-gapとcolumn-gapを個別指定</h4>
+                        <div class="code-container">
+                            <pre><code>.grid {
+  display: grid;
+  grid-template-columns: 100px 100px;
+  <span class="highlight">row-gap: 30px;</span>     /* 行間の隙間 */
+  <span class="highlight">column-gap: 10px;</span>  /* 列間の隙間 */
+  background-color: #f0f0f0;
+  padding: 10px;
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>行列で異なる間隔</h5>
+                            <div style="display: grid; grid-template-columns: 100px 100px; row-gap: 30px; column-gap: 10px; background-color: #f0f0f0; padding: 10px; width: fit-content; min-height: 200px;">
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">1</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">2</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">3</div>
+                                <div style="background-color: #9C27B0; color: white; padding: 20px; text-align: center;">4</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>display: grid vs inline-grid</h3>
+                    <div class="technical-explanation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>プロパティ</th>
+                                    <th>display: grid</th>
+                                    <th>display: inline-grid</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>要素の種類</td>
+                                    <td>ブロックレベル</td>
+                                    <td>インラインレベル</td>
+                                </tr>
+                                <tr>
+                                    <td>幅</td>
+                                    <td>親要素の幅いっぱい</td>
+                                    <td>内容に合わせて収縮</td>
+                                </tr>
+                                <tr>
+                                    <td>前後の要素</td>
+                                    <td>改行される</td>
+                                    <td>横に並ぶ</td>
+                                </tr>
+                                <tr>
+                                    <td>使用場面</td>
+                                    <td>通常のレイアウト</td>
+                                    <td>文中のグリッド</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>gapプロパティの進化</h3>
+                    <div class="code-container">
+                        <pre><code>/* 古い書き方（後方互換性あり） */
+grid-gap: 20px;
+grid-row-gap: 20px;
+grid-column-gap: 20px;
+
+/* 新しい書き方（推奨） */
+gap: 20px;              /* 行列同じ間隔 */
+gap: 20px 10px;         /* 行20px、列10px */
+row-gap: 20px;          /* 行のみ */
+column-gap: 10px;       /* 列のみ */
+
+/* Flexboxでも使える */
+.flex-container {
+  display: flex;
+  gap: 10px;  /* Flexboxでもgapが使える */
+}</code></pre>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li>グリッドでは<code>gap</code>を使い、<code>margin</code>は避ける</li>
+                            <li><code>grid-gap</code>より<code>gap</code>を使用（新しい標準）</li>
+                            <li><code>gap</code>はFlexboxでも使用可能</li>
+                            <li><code>inline-grid</code>は特殊な用途向け、通常は<code>grid</code>を使用</li>
+                            <li>コンテナの余白は<code>padding</code>で調整</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem2.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem4.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // ★グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // ★初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // ★タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // ★プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // ★リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // ★イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問題3: flex-growが期待通りに動かない - Flexbox</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/problem.css">
+    <link rel="stylesheet" href="../../css/interactive-editor.css">
+</head>
+<body>
+    <header>
+        <nav class="breadcrumb">
+            <a href="../../index.html">トップ</a>
+            <span>&gt;</span>
+            <a href="../index.html">レベル1</a>
+            <span>&gt;</span>
+            <a href="../index.html#flex">Flexbox</a>
+            <span>&gt;</span>
+            <span>問題3</span>
+        </nav>
+        <h1>問題3: flex-growが期待通りに動かない</h1>
+    </header>
+
+    <main>
+        <section class="question">
+            <h2>問題</h2>
+            <p>3つのボックスに<code>flex-grow</code>を1:2:1の比率で設定したのに、期待した比率で表示されません。なぜでしょうか？</p>
+
+            <div class="code-container">
+                <h3>HTML</h3>
+                <pre><code>&lt;div class="container"&gt;
+  &lt;div class="item item1"&gt;アイテム1&lt;/div&gt;
+  &lt;div class="item item2"&gt;アイテム2はとても長いテキストが入っています&lt;/div&gt;
+  &lt;div class="item item3"&gt;アイテム3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <div class="code-container">
+                <h3>CSS</h3>
+                <pre><code>.container {
+  display: flex;
+  background-color: #f5f5f5;
+  padding: 10px;
+  gap: 10px;
+}
+
+.item {
+  padding: 15px;
+  color: white;
+}
+
+.item1 {
+  background-color: #FF5722;
+  flex-grow: 1;
+}
+
+.item2 {
+  background-color: #4CAF50;
+  flex-grow: 2;
+}
+
+.item3 {
+  background-color: #2196F3;
+  flex-grow: 1;
+}</code></pre>
+            </div>
+
+            <div class="demo">
+                <h3>実行結果</h3>
+                <div style="display: flex; background-color: #f5f5f5; padding: 10px; gap: 10px;">
+                    <div style="padding: 15px; color: white; background-color: #FF5722; flex-grow: 1;">アイテム1</div>
+                    <div style="padding: 15px; color: white; background-color: #4CAF50; flex-grow: 2;">アイテム2はとても長いテキストが入っています</div>
+                    <div style="padding: 15px; color: white; background-color: #2196F3; flex-grow: 1;">アイテム3</div>
+                </div>
+                <p class="demo-note">※ 1:2:1の比率になっていないように見えます</p>
+            </div>
+        </section>
+
+        <!-- ★改良版インタラクティブエディタ -->
+        <section class="interactive-editor-section">
+            <h3>🔧 実際に試してみよう（リアルタイム更新）</h3>
+            <p>上部でHTMLまたはCSSタブを選択して編集すると、下部の結果エリアがリアルタイムで更新されます。<br>
+            CSSの <code>flex-basis: 0;</code> を追加して、違いを確認してみましょう。</p>
+
+            <div class="code-playground">
+                <!-- ★上部: エディタエリア -->
+                <div class="editor-container">
+                    <!-- タブ -->
+                    <div class="editor-tabs">
+                        <button class="tab-btn active" data-tab="html" onclick="switchTab('html')">HTML</button>
+                        <button class="tab-btn" data-tab="css" onclick="switchTab('css')">CSS</button>
+                    </div>
+
+                    <!-- エディタパネル -->
+                    <div class="editor-panel">
+                        <!-- HTMLエディタ -->
+                        <div class="editor-content active" id="html-panel">
+                            <textarea id="html-editor" class="code-editor" placeholder="HTMLを入力..." spellcheck="false">
+<div class="container">
+  <div class="item item1">アイテム1</div>
+  <div class="item item2">アイテム2はとても長いテキストが入っています</div>
+  <div class="item item3">アイテム3</div>
+</div></textarea>
+                        </div>
+
+                        <!-- CSSエディタ -->
+                        <div class="editor-content" id="css-panel">
+                            <textarea id="css-editor" class="code-editor" placeholder="CSSを入力..." spellcheck="false">
+.container {
+  display: flex;
+  background-color: #f5f5f5;
+  padding: 10px;
+  gap: 10px;
+}
+
+.item {
+  padding: 15px;
+  color: white;
+  /* flex-basis: 0; */  /* ← このコメントを外してみよう */
+}
+
+.item1 {
+  background-color: #FF5722;
+  flex-grow: 1;
+}
+
+.item2 {
+  background-color: #4CAF50;
+  flex-grow: 2;
+}
+
+.item3 {
+  background-color: #2196F3;
+  flex-grow: 1;
+}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★下部: 結果プレビュー（常時表示） -->
+                <div class="preview-container">
+                    <div class="preview-label">📺 ライブプレビュー</div>
+                    <div class="update-status" id="update-status">更新中</div>
+                    <iframe id="preview-frame" class="preview-frame"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="hint">
+            <h2>ヒント</h2>
+            <details>
+                <summary>クリックしてヒントを表示</summary>
+                <div class="hint-content">
+                    <p><code>flex-grow</code>は<strong>余剰スペース</strong>を分配する比率を指定します。</p>
+                    <p>要素のコンテンツサイズが異なる場合、最終的なサイズは「基本サイズ + 分配された余剰スペース」になります。</p>
+                    <p>完全な比率で表示するには、<strong>基本サイズ</strong>を制御する必要があります。</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="answer">
+            <h2>解答</h2>
+            <details>
+                <summary>クリックして解答を表示</summary>
+                <div class="answer-content">
+                    <h3>問題の原因</h3>
+                    <p><code>flex-grow</code>は要素の全体サイズの比率ではなく、<strong>余剰スペースの分配比率</strong>を指定します。</p>
+
+                    <div class="technical-explanation">
+                        <h4>flex-growの仕組み</h4>
+                        <ol>
+                            <li><strong>基本サイズの計算</strong>：各アイテムのコンテンツサイズ（flex-basisまたはwidth、内容による自然な幅）</li>
+                            <li><strong>余剰スペースの計算</strong>：コンテナ幅 - 全アイテムの基本サイズの合計</li>
+                            <li><strong>余剰スペースの分配</strong>：flex-growの比率に従って分配</li>
+                            <li><strong>最終サイズ</strong>：基本サイズ + 分配された余剰スペース</li>
+                        </ol>
+                        <p>例：アイテム2のコンテンツが長い場合、基本サイズが大きくなるため、最終的な幅の比率が1:2:1にならない</p>
+                    </div>
+
+                    <h3>修正方法</h3>
+
+                    <div class="solution-method">
+                        <h4>方法1: flex-basisを0に設定</h4>
+                        <div class="code-container">
+                            <pre><code>.item {
+  padding: 15px;
+  color: white;
+  <span class="highlight">flex-basis: 0;  /* 基本サイズを0にする */</span>
+}
+
+.item1 {
+  background-color: #FF5722;
+  flex-grow: 1;
+}
+
+.item2 {
+  background-color: #4CAF50;
+  flex-grow: 2;
+}
+
+.item3 {
+  background-color: #2196F3;
+  flex-grow: 1;
+}</code></pre>
+                        </div>
+
+                        <div class="demo">
+                            <h5>修正後の結果</h5>
+                            <div style="display: flex; background-color: #f5f5f5; padding: 10px; gap: 10px;">
+                                <div style="padding: 15px; color: white; background-color: #FF5722; flex-grow: 1; flex-basis: 0;">アイテム1</div>
+                                <div style="padding: 15px; color: white; background-color: #4CAF50; flex-grow: 2; flex-basis: 0;">アイテム2はとても長いテキストが入っています</div>
+                                <div style="padding: 15px; color: white; background-color: #2196F3; flex-grow: 1; flex-basis: 0;">アイテム3</div>
+                            </div>
+                            <p class="demo-note">※ きれいに1:2:1の比率で表示されます</p>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法2: flexショートハンドを使用</h4>
+                        <div class="code-container">
+                            <pre><code>.item1 {
+  background-color: #FF5722;
+  <span class="highlight">flex: 1;  /* flex-grow: 1, flex-shrink: 1, flex-basis: 0 */</span>
+}
+
+.item2 {
+  background-color: #4CAF50;
+  <span class="highlight">flex: 2;  /* flex-grow: 2, flex-shrink: 1, flex-basis: 0 */</span>
+}
+
+.item3 {
+  background-color: #2196F3;
+  <span class="highlight">flex: 1;  /* flex-grow: 1, flex-shrink: 1, flex-basis: 0 */</span>
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="solution-method">
+                        <h4>方法3: min-widthを設定（コンテンツを無視）</h4>
+                        <div class="code-container">
+                            <pre><code>.item {
+  padding: 15px;
+  color: white;
+  flex-basis: 0;
+  <span class="highlight">min-width: 0;  /* コンテンツの最小幅を無視 */</span>
+  <span class="highlight">overflow: hidden;  /* はみ出し部分を隠す */</span>
+  <span class="highlight">text-overflow: ellipsis;  /* 省略記号を表示 */</span>
+  <span class="highlight">white-space: nowrap;  /* 改行を防ぐ */</span>
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>flexプロパティの値の意味</h3>
+                    <div class="property-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>記述</th>
+                                    <th>flex-grow</th>
+                                    <th>flex-shrink</th>
+                                    <th>flex-basis</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>flex: 1</code></td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td><code>flex: auto</code></td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>auto</td>
+                                </tr>
+                                <tr>
+                                    <td><code>flex: none</code></td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>auto</td>
+                                </tr>
+                                <tr>
+                                    <td><code>flex: 1 1 100px</code></td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>100px</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="key-point">
+                        <h4>覚えておくポイント</h4>
+                        <ul>
+                            <li><code>flex-grow</code>は余剰スペースの分配比率（要素全体の比率ではない）</li>
+                            <li>正確な比率にするには<code>flex-basis: 0</code>を設定</li>
+                            <li><code>flex: 1</code>のショートハンドは自動的に<code>flex-basis: 0</code>を設定</li>
+                            <li>コンテンツのサイズを完全に無視したい場合は<code>min-width: 0</code>も必要</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <nav class="problem-nav">
+            <a href="problem2.html" class="nav-link prev">前の問題へ</a>
+            <a href="problem4.html" class="nav-link next">次の問題へ</a>
+        </nav>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 HTML/CSS レイアウト問題集</p>
+    </footer>
+
+    <script>
+        // ★グローバル変数
+        let updateTimeout;
+        let currentTab = 'html';
+
+        // ★初期化：ページ読み込み時にプレビューを表示
+        window.addEventListener('DOMContentLoaded', function() {
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // ★タブ切り替え関数
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            // タブボタンのアクティブ状態を更新
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // エディタパネルの表示切り替え
+            document.querySelectorAll('.editor-content').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-panel`).classList.add('active');
+
+            // タブ切り替え時もプレビューを更新
+            updatePreview();
+        }
+
+        // ★プレビュー更新関数（srcdoc使用）
+        function updatePreview() {
+            const htmlCode = document.getElementById('html-editor').value;
+            const cssCode = document.getElementById('css-editor').value;
+            const preview = document.getElementById('preview-frame');
+            const status = document.getElementById('update-status');
+
+            // 更新インジケータを表示
+            status.classList.add('show');
+
+            // HTMLとCSSを合成
+            const fullHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: white;
+        }
+        ${cssCode}
+    </style>
+</head>
+<body>
+    ${htmlCode}
+</body>
+</html>`;
+
+            // srcdoc属性で即座に更新
+            preview.srcdoc = fullHTML;
+
+            // 更新インジケータを500ms後に非表示
+            setTimeout(() => {
+                status.classList.remove('show');
+            }, 500);
+        }
+
+        // ★リアルタイム更新のスケジューリング（デバウンス付き）
+        function scheduleUpdate() {
+            clearTimeout(updateTimeout);
+            updateTimeout = setTimeout(updatePreview, 300); // 300msのデバウンス
+        }
+
+        // ★イベントリスナーの設定
+        function setupEventListeners() {
+            const htmlEditor = document.getElementById('html-editor');
+            const cssEditor = document.getElementById('css-editor');
+
+            // inputイベントでリアルタイム更新
+            htmlEditor.addEventListener('input', scheduleUpdate);
+            cssEditor.addEventListener('input', scheduleUpdate);
+
+            // 特定のキー（Enter、Space、Delete等）では即座に更新
+            const quickUpdateKeys = ['Enter', ' ', 'Delete', 'Backspace', '}', ';'];
+
+            htmlEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            cssEditor.addEventListener('keyup', function(e) {
+                if (quickUpdateKeys.includes(e.key)) {
+                    clearTimeout(updateTimeout);
+                    updateTimeout = setTimeout(updatePreview, 100);
+                }
+            });
+
+            // ペースト時は即座に更新
+            htmlEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+
+            cssEditor.addEventListener('paste', () => {
+                setTimeout(updatePreview, 50);
+            });
+        }
+    </script>
+</body>
+</html>
